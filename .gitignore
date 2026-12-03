@@ -1,0 +1,19 @@
+# Local notes and planning
+/.local/
+/implementation_plan.md
+
+# macOS and Python
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# LaTeX build output
+/build/
+/paper/*.aux
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.toc
+

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the working manuscript if you use the results or the verification code."
+title: "LatinSQ_Bound computational supplement"
+type: software
+authors:
+  - given-names: Jong Geon
+    family-names: Moon
+repository-code: https://github.com/jkmanyeEx/LatinSQ_Bound
+preferred-citation:
+  type: unpublished
+  title: "A sharp bound on four-edge-colorings of four-regular bipartite graphs"
+  authors:
+    - given-names: Jong Geon
+      family-names: Moon
+  year: 2026
+  url: https://github.com/jkmanyeEx/LatinSQ_Bound/blob/verification-2026-12-03/paper/latin_square_four_rows.pdf
