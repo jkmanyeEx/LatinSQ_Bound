@@ -53,6 +53,8 @@ of four-regular bipartite graphs}
 \keywords{Edge coloring, regular bipartite graph, one-factorization, Latin rectangle, permanent}
 \date{November 27, 2026}
 
+% Keep the introduction on the title page within the existing margins.
+\AddToHook{cmd/@settitle/before}{\global\topskip=14pt\relax}
 \begin{document}
 \begin{abstract}
 We bound the number of ways to complete a Latin square of order \(n\)
@@ -113,19 +115,23 @@ union of two copies of \(K_{4,4}\). Ordering the four distinct factors gives
 Their earlier work~\cite{MW98} concerns the related problem of extending
 a Latin rectangle by one row.
 
-Under the Latin rectangle correspondence, the four colors specify the
-last four rows of a Latin square. Theorem~\ref{thm:main} therefore gives
-the maximum \(191\,102\,976\) over all eight-row rectangles of width
-twelve. An estimate for one further row gives the upper bound on the
-total reduced count in Section~\ref{sec:consequences}.
+In the Latin rectangle formulation, the four colors specify the last
+four rows of a Latin square. Each choice of a row changes the sets
+of symbols available in the next row. Bounding the number of choices
+at each step separately loses this information. We count the last
+four rows together by relating the choice of the first of these rows
+to the number of ways to complete the other three.
 
-The proof rests on a feature of the cubic graph remaining after the
-first matching. Among its connected components, only \(K_{3,3}\) can
-exceed the per-vertex bound supplied by \(K_{4,4}\) with one matching
-deleted. Section~\ref{sec:cubic} identifies the copies of \(K_{3,3}\)
-that can arise in this way. Section~\ref{sec:weighted} counts the
-matchings that leave them as components, and
-Section~\ref{sec:consequences} gives the consequences for Latin squares.
+Among the components left by the first matching, only \(K_{3,3}\)
+can exceed the per-vertex bound supplied by \(K_{4,4}\) with one
+matching deleted. For such a component to occur, the first matching
+must contain all six edges leaving its vertices.
+Section~\ref{sec:cubic} identifies the copies that can occur, and
+Section~\ref{sec:weighted} counts the matchings that leave them.
+In Section~\ref{sec:consequences} we obtain the exact maximum of
+\(191\,102\,976\) completions over all \(8\times12\) Latin rectangles
+and combine it with a bound for one more row to estimate the total
+number of reduced Latin squares of order twelve.
 
 \section{Ordered one-factorizations}\label{sec:graph}
 All graphs below are finite, simple, and bipartite. A \(k\times n\)
@@ -240,15 +246,29 @@ to independent row and column permutations~\cite{AF}. In particular,
 the upper bound for a 4-regular graph is \(24^{n/4}\), and equality
 characterizes disjoint unions of \(K_{4,4}\).
 
+\Needspace{6\baselineskip}
+The equality condition also explains a loss in applying
+\eqref{eq:bregman} to successive rows. If the bound is attained in
+degree four, deleting any perfect matching leaves a connected cubic
+graph in each copy of \(K_{4,4}\). Indeed, any two vertices in the
+same part of a copy still have two common neighbors. Equality in
+degree three would require a union of copies of \(K_{3,3}\).
+Thus the first two bounds cannot be attained successively.
+
 \Needspace*{8\baselineskip}
 \section{The cubic residual graph}\label{sec:cubic}
-Set
-\[
-          b=24^{1/4},\qquad \rho=\frac{12}{b^3}=(3/2)^{1/4}.
-\]
-Every first matching in \(K_{4,4}\) leaves 24 ordered factorizations of
-the residual graph, by symmetry and~\eqref{eq:four}. The value \(b^m\)
-extends this benchmark to a component with \(m\) vertices in each part.
+Put \(b=24^{1/4}\). The target in Theorem~\ref{thm:main} is \(b^{2n}\),
+and by~\eqref{eq:bregman} the sum in~\eqref{eq:recursion} has at most
+\(b^n\) terms when \(d=4\). It would therefore suffice to have
+\(F_3(G-M)\le b^n\) for every first matching \(M\). This is exact
+for \(K_{4,4}\), where each of the 24 first matchings leaves
+24 ordered factorizations by symmetry and~\eqref{eq:four}.
+
+By multiplicativity, we can test this bound on each component of
+\(G-M\), comparing its contribution with \(b^m\) when it has \(m\)
+vertices in each part. The only exception is \(K_{3,3}\). We write
+\(\rho=12/b^3=(3/2)^{1/4}\) for the factor by which its contribution
+exceeds the comparison value.
 
 \begin{lemma}\label{lem:cubic}
 Let \(H\) be a 3-regular bipartite graph with \(n\) vertices in each part,
@@ -268,10 +288,24 @@ colorings with three labeled colors of a connected simple cubic graph on
  I(m)=
  \begin{cases}2^m+8,&m\ \text{even},\\2^m+4,&m\ \text{odd}.\end{cases}
 \end{equation}
-For \(m\ge4\), we have \(I(m)/2^m\le1+8/2^m\le3/2\).
-Since \(b>2\) and \((b/2)^4=3/2\), this implies \(I(m)\le b^m\).
-Multiplying over components gives the stated bound.
+For \(m\ge4\), since \(b>2\),
+\[
+  \frac{I(m)}{2^m}\le 1+\frac{8}{2^m}\le\frac32
+    =\left(\frac b2\right)^4\le\left(\frac b2\right)^m.
+\]
+Thus \(I(m)\le b^m\). Multiplying over components gives the stated bound.
 \end{proof}
+
+To see why we cannot drop the factor \(\rho^{k(G-M)}\) term by term,
+take two disjoint copies of \(K_{3,3}\) and add a perfect matching
+\(M_0\) joining the left side of each copy to the right side of the
+other, as in Figure~\ref{fig:deficit}. Then \(n=6\) and
+\[
+       F_3(G-M_0)=12^2=144>24\sqrt{24}=b^6.
+\]
+Yet \(M_0\) is the only first matching that leaves either of these
+copies as a component. To exploit this restriction, we locate the
+possible components in \(G\) before choosing the first matching.
 
 Fix a 4-regular bipartite graph \(G\). Let \(\blocks\) consist of the
 subgraphs \(B\cong K_{3,3}\) that occur as a component of \(G-M\) for
@@ -298,19 +332,31 @@ as well. An initial intersection on the right is handled by interchanging
 the two parts.
 \end{proof}
 
+\Needspace{12\baselineskip}
 \section{Counting first matchings with surviving blocks}\label{sec:weighted}
 By~\eqref{eq:recursion} and Lemma~\ref{lem:cubic},
 \begin{equation}\label{eq:weighted}
    F_4(G)\le b^n W,\qquad
    W=\sum_{M\in\match(G)}\rho^{\,k(G-M)} .
 \end{equation}
-It therefore suffices to prove \(W\le b^n\). By~\eqref{eq:bregman},
-there are at most \(b^n\) terms in \(W\), but each surviving block
-multiplies the weight of a matching by \(\rho>1\). For a block \(B\)
-to survive, the matching must contain all six edges of \(\partial B\).
-We first show how a collection of well-separated blocks reduces the
-bound on the number of perfect matchings. We then apply this estimate
-to the graph left after deleting the endpoints of the forced edges.
+It remains to show \(W\le b^n\). Equivalently, we need
+\[
+  \sum_{M\in\match(G)}\bigl(\rho^{k(G-M)}-1\bigr)
+       \le b^n-|\match(G)|.
+\]
+The left side records the extra weight of matchings that leave
+at least one block. The right side measures how far the number of
+first matchings falls below the Br\'egman bound.
+
+A candidate block affects both sides. Its presence alone allows
+us to improve the bound on the number of matchings, with a separate
+factor for each of a collection of well-separated blocks
+(Lemma~\ref{lem:local}). For the block to contribute extra weight,
+the matching must also contain all six of its boundary edges.
+To combine the estimates, we fix the boundary edges of the blocks
+required to survive, delete the endpoints of these edges, and apply
+the first estimate to other blocks whose neighborhoods remain intact
+(Lemma~\ref{lem:forced}).
 
 \subsection{A local bound for one matching}
 For a block \(B\) in a graph \(H\), write \(U_H(B)\) for its vertices
@@ -330,7 +376,29 @@ are pairwise disjoint, and no edge joins two of them. Then
 \]
 \end{lemma}
 \begin{proof}
-Put \(a=6^{1/3}\) and \(x=a/b<1\). For \(1\le d\le4\),
+Consider one block \(B\). For a perfect matching \(M\) of \(H\), let
+\(s\) be the number of left vertices of \(B\) matched to the exterior.
+Exactly \(s\) right vertices must also be matched to the exterior.
+Choosing these two sets forces their \(2s\) exterior matching edges.
+The remaining \(3-s\) vertices of each part of the block can be paired
+in \((3-s)!\) ways. This gives \(\binom{3}{s}^2(3-s)!\) choices.
+Deleting the endpoints of the fixed edges removes the three block
+vertices and \(s\) exterior vertices from each part.
+
+If we use only the number of vertices left in each part,
+\eqref{eq:bregman} gives at most \(b^{N-3-s}\) extensions for each
+choice. Relative to \(b^N\), summing over the choices gives a factor
+\[
+  \sum_{s=0}^3\binom{3}{s}^2(3-s)!\,b^{-3-s}
+   =\frac{6}{b^3}+\frac{18}{b^4}+\frac{9}{b^5}+\frac{1}{b^6}>1.
+\]
+The first two terms alone sum to \((b+3)/4\). To obtain a factor
+below one we also use the edges lost by vertices that remain.
+
+When a left vertex drops from degree four to degree three, its factor
+in~\eqref{eq:bregman} drops from \(b\) to \(a=6^{1/3}\). The ratio
+\(x=a/b<1\) also works for each further unit of degree lost. Indeed,
+for \(1\le d\le4\),
 \[
                        (d!)^{1/d}\le b\,x^{4-d}.
 \]
@@ -341,15 +409,6 @@ vertices in each part and total left degree deficit
 \(D=\sum_v(4-\deg v)\) has at most \(b^h x^D\) perfect matchings.
 A zero row gives no matchings, and the empty residual graph contributes
 one.
-
-For a perfect matching \(M\) of \(H\), let \(s\) be the number of left
-vertices of a given block \(B\) matched to the exterior.
-Exactly \(s\) right vertices must also be matched to the exterior.
-Choosing these two sets forces their \(2s\) exterior matching edges.
-The remaining \(3-s\) vertices of each part of the block can be paired
-in \((3-s)!\) ways. This gives \(\binom{3}{s}^2(3-s)!\) choices.
-Delete both endpoints of every fixed edge. In each part this removes
-the three block vertices and \(s\) distinct exterior vertices.
 
 \begin{figure}[htbp]
 \centering
@@ -435,26 +494,58 @@ matched to the exterior. Then
  h=N-\sum_{i=1}^t(3+s_i),\qquad
  D\ge\sum_{i=1}^t(3-s_i)(1+s_i).
 \]
-Since \(0<x<1\), these estimates bound \(b^{h-N}x^D\) by a product over
-the blocks. Summing over the choices in each block gives the factor
+Since \(0<x<1\), the number of extensions of these fixed choices is at most
+\[
+ b^h x^D\le b^N\prod_{i=1}^t
+       \bigl(b^{-3-s_i}x^{(3-s_i)(1+s_i)}\bigr).
+\]
+Including the number of local choices for each value of \(s\), put
+\[
+ w(s)=\binom{3}{s}^2(3-s)!\,b^{-3-s}x^{(3-s)(1+s)},
+ \qquad \gamma_0=\sum_{s=0}^3 w(s).
+\]
+Each perfect matching determines a unique choice in every block.
+Summing the extension bounds over all choices gives
+\begin{align*}
+ |\match(H)|
+ &\le b^N\sum_{s_1,\ldots,s_t=0}^3\prod_{i=1}^t w(s_i)\\
+ &=b^N\prod_{i=1}^t\left(\sum_{s_i=0}^3 w(s_i)\right)
+   =b^N\gamma_0^t.
+\end{align*}
+Expanding the four terms and using \(x=a/b\) and \(a^3=6\), we obtain
 \begin{align*}
  \gamma_0
- &=\sum_{s=0}^{3}\binom{3}{s}^2(3-s)!\,
-                 b^{-3-s}x^{(3-s)(1+s)}\\
+ &=\frac{6x^3}{b^3}+\frac{18x^4}{b^4}+\frac{9x^3}{b^5}+\frac{1}{b^6}\\
  &=\frac{37}{b^6}+\frac{18a^4+54}{b^8}
    <\frac{37}{115}+\frac{7}{16}<\frac45 .
 \end{align*}
 Here \(b^6=24\sqrt{24}>115\), \(b^8=576\), and
-\(a^4=6\sqrt[3]{6}<11\). Thus \(|\match(H)|\le b^N\gamma_0^t\).
+\(a^4=6\sqrt[3]{6}<11\). Thus \(|\match(H)|\le b^N(4/5)^t\).
 \end{proof}
 
 \subsection{Forcing a set of blocks}
-For \(S\subseteq\blocks\), let \(P(S)\) count the matchings
-\(M\in\match(G)\) for which all blocks in \(S\) survive. To apply
-Lemma~\ref{lem:local} after deleting the endpoints of the forced edges,
-we seek blocks at distance at least four from \(S\) and from one another.
-We take the minimum distance between vertices of the two blocks, with
-distance infinity across components.
+Suppose a matching leaves \(k\) surviving blocks. In the expansion
+of \(\rho^k=(1+(\rho-1))^k\), choosing the second term from a set
+\(S\) of these blocks contributes \((\rho-1)^{|S|}\). Write \(P(S)\)
+for the number of matchings in which every block of \(S\) survives,
+allowing other blocks to survive as well. Grouping the contributions
+by \(S\) gives
+\[
+          W=\sum_{S\subseteq\blocks}(\rho-1)^{|S|}P(S).
+\]
+The empty set contributes \(|\match(G)|\). The nonempty sets account
+for the extra weight in~\eqref{eq:weighted}.
+
+To estimate \(P(S)\), we fix the boundary edges of the blocks in \(S\).
+When these edges form a matching, we can delete their endpoints.
+We then seek other blocks to which Lemma~\ref{lem:local} still
+applies. Every vertex in their closed neighborhoods must retain
+degree four, and the neighborhoods must be disjoint with no edges
+between them. It suffices to select blocks at distance at least
+four from \(S\) and from one another
+(Figure~\ref{fig:distance}). Here distance is the minimum distance
+between vertices of the two blocks, with distance infinity across
+components.
 
 At most \(6(1+3+3^2)=78\) other candidates lie within distance three of
 a block. A shortest path out of the block has at most six choices for
@@ -473,6 +564,7 @@ Otherwise delete all their endpoints, leaving a graph with
 \(n-6|S|\) vertices in each part. Its perfect matchings are in bijection
 with those counted by \(P(S)\).
 
+\Needspace{5\baselineskip}
 Discard from the original candidate set every block within distance
 three of a member of \(S\), including \(S\) itself. This discards at
 most \(79|S|\) blocks. Repeatedly select a remaining block and discard it
@@ -531,22 +623,46 @@ edge, the blocks would be at distance at most three
 \(P(S)\le b^{n-6|S|}\gamma^t\), as required since \(0<\gamma<1\).
 \end{proof}
 
+Taking \(S=\varnothing\) in Lemma~\ref{lem:forced} gives
+\(|\match(G)|\le b^n\gamma^{q/79}\). Each selection discards at most
+79 candidates, including the selected block itself. For every \(S\)
+satisfying the hypothesis of the lemma, we can write the bound as
+\[
+      P(S)\le b^n\gamma^{q/79}
+                 \left(\frac{1}{\gamma b^6}\right)^{|S|}.
+\]
+When the forced edges form a matching, deleting their endpoints
+removes six vertices from each part for every block in \(S\), giving
+the factor \(b^{-6|S|}\). Excluding nearby candidates lowers the
+guaranteed number of separated blocks from \(q/79\) to \(q/79-|S|\),
+which accounts for \(\gamma^{-|S|}\).
+
 \subsection{Proof of the extremal bound}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-An edge joining two candidate blocks belongs to both boundaries.
-To apply Lemma~\ref{lem:forced}, form the auxiliary graph on \(\blocks\)
-in which two blocks are adjacent if an edge of \(G\) joins them.
-Each block has six boundary edges, and the blocks are vertex-disjoint
-by Lemma~\ref{lem:disjoint}. Hence the maximum degree is at most six.
-A greedy coloring partitions \(\blocks\) into seven independent sets
-\(\blocks_1,\ldots,\blocks_7\), allowing empty sets.
+The expansion of \(W\) includes sets \(S\) to which
+Lemma~\ref{lem:forced} does not apply. An edge joining two blocks
+belongs to both boundaries. In the example of Section~\ref{sec:cubic},
+the two blocks even have the same six boundary edges, so requiring
+both to survive forces only six edges in total.
+
+Form the auxiliary graph on \(\blocks\) in which two blocks are
+adjacent if an edge of \(G\) joins them. Each block has six boundary
+edges, and the blocks are vertex-disjoint by Lemma~\ref{lem:disjoint}.
+Hence the maximum degree is at most six. A greedy coloring partitions
+\(\blocks\) into seven independent sets \(\blocks_1,\ldots,\blocks_7\),
+allowing empty sets. Now every subset of a single color class
+satisfies the hypothesis of Lemma~\ref{lem:forced}.
 
 \Needspace{12\baselineskip}
-For a matching \(M\), let \(k_j(M)\) count its surviving blocks in
-\(\blocks_j\). The weight \(\rho^{k(G-M)}\) factors as
-\(\prod_{j=1}^7\rho^{k_j(M)}\). To apply H\"older's inequality
-to these seven factors, we estimate
-\(\sum_{M\in\match(G)}\rho^{7k_j(M)}\) for each \(j\).
+Let \(k_j(M)\) count the surviving blocks of \(\blocks_j\). The weight
+of \(M\) factors as \(\prod_{j=1}^7\rho^{k_j(M)}\). All seven factors
+refer to the same matching. H\"older's inequality allows us to bound
+the sum of their product using one sum for each color class, without
+assuming that the survival events are independent. With all seven
+exponents equal to seven, we need the same subset expansion as before,
+now restricted to \(\blocks_j\) and with \(\rho^7\) in place of \(\rho\).
+
+\Needspace{15\baselineskip}
 For a fixed \(M\), write \(\rho^{7k_j(M)}\) as the product, over
 \(B\in\blocks_j\), of \(1+(\rho^7-1)\mathbf{1}_{\{\partial B\subseteq M\}}\).
 On expansion, a term indexed by \(S\) contributes for exactly the
@@ -557,22 +673,39 @@ On expansion, a term indexed by \(S\) contributes for exactly the
     &\le b^n\gamma^{q/79}(1+u)^{|\blocks_j|},
       \qquad u=\frac{\rho^7-1}{\gamma b^6} . \label{eq:class}
 \end{align}
-The inequality follows from Lemma~\ref{lem:forced} since each
-\(\blocks_j\) is independent. Applying H\"older's inequality with
-exponents \(7,\ldots,7\) and using~\eqref{eq:class} gives
+Indeed, Lemma~\ref{lem:forced} bounds the term for \(S\) by
+\(b^n\gamma^{q/79}u^{|S|}\). Summing \(u^{|S|}\) over all subsets
+of \(\blocks_j\) gives \((1+u)^{|\blocks_j|}\). Applying H\"older's
+inequality with exponents \(7,\ldots,7\), then using~\eqref{eq:class}
+and \(\sum_{j=1}^7|\blocks_j|=q\), gives
 \begin{equation}\label{eq:holder}
- W\le\prod_{j=1}^7
-       \left(\sum_{M\in\match(G)}\rho^{7k_j(M)}\right)^{1/7}
-   \le b^n\left[\gamma^{1/79}(1+u)^{1/7}\right]^q .
+ \begin{aligned}
+ W &=\sum_{M\in\match(G)}\prod_{j=1}^7\rho^{k_j(M)}\\
+   &\le\prod_{j=1}^7
+       \left(\sum_{M\in\match(G)}\rho^{7k_j(M)}\right)^{1/7}\\
+   &\le\prod_{j=1}^7
+       \left[b^n\gamma^{q/79}(1+u)^{|\blocks_j|}\right]^{1/7}\\
+   &=b^n\gamma^{q/79}(1+u)^{q/7}
+     =b^n\left[\gamma^{1/79}(1+u)^{1/7}\right]^q .
+ \end{aligned}
 \end{equation}
 
-The factor in brackets is strictly less than one. Indeed,
-\(\rho^7<\rho^8=9/4\) and \(b^6>100\), so \(u<1/64\). Using
-\(\log(1+v)\le v\) for \(v>-1\) gives
+In~\eqref{eq:holder}, the factor \(\gamma^{1/79}\) per candidate
+comes from the bound on the number of first matchings. The factor
+\((1+u)^{1/7}\) accounts for the extra weight of surviving blocks.
+Their product is strictly less than one. Since
+\(\rho^7<\rho^8=9/4\) and \(b^6>100\),
 \[
-    \frac{\log\gamma}{79}+\frac{\log(1+u)}{7}
-          <-\frac1{395}+\frac1{448}<0 .
+ u=\frac{\rho^7-1}{\gamma b^6}
+   <\frac{9/4-1}{(4/5)\cdot100}=\frac1{64}.
 \]
+Applying \(\log(1+v)\le v\) at \(v=-1/5\) and \(v=u\) gives
+\begin{align*}
+ \frac{\log\gamma}{79}+\frac{\log(1+u)}7
+   &=\frac{\log(1-1/5)}{79}+\frac{\log(1+u)}7\\
+   &\le -\frac{1}{5\cdot79}+\frac u7
+    <-\frac1{395}+\frac1{448}<0 .
+\end{align*}
 If \(q>0\), equations~\eqref{eq:weighted} and~\eqref{eq:holder} give
 \(F_4(G)<b^{2n}\). If \(q=0\), all weights are one and
 \(W=|\match(G)|\le b^n\). Equality \(F_4(G)=b^{2n}\) then requires
@@ -678,28 +811,42 @@ symbols in the group below it, so \(G_P\cong 3K_{4,4}\).}
 \label{fig:twelve}
 \end{figure}
 
-For the total count, write \(R_{7,12}\) for the number of \(7\times12\)
+We now pass from the maximum for a single eight-row rectangle to
+the total number \(R_{12}\) of reduced squares. We group these
+squares by their first seven rows, for which an exact count is
+available. Write \(R_{7,12}\) for the number of \(7\times12\)
 rectangles with first row \(1,\ldots,12\) and first column
 \(1,\ldots,7\). The \(n=12\) term of Staff's enumeration~\cite{Staff},
 documented in his program and verification transcript~\cite{StaffLog}, is
 \begin{equation}\label{eq:input}
    R_{7,12}=538\,711\,617\,897\,018\,863\,809\,985\,500\,686\,581\,760 .
 \end{equation}
-After seven rows the residual graph has degree five. The integer part of
-\(120^{12/5}\) in~\eqref{eq:bregman} bounds the number of eighth rows
-by \(97\,731\). Conditioning on the entries in two columns gives the
-following improvement.
+For each such rectangle \(P\), first count all ordered completions.
+The first-column entries in the last five rows are \(8,\ldots,12\)
+in some order. Permuting these rows gives orbits of size \(5!\),
+each containing exactly one reduced square. Thus~\eqref{eq:recursion}
+gives
+\[
+   5!\,R_{12}
+     =\sum_{P}\ \sum_{M\in\match(G_P)} F_4(G_P-M),
+\]
+where \(P\) ranges over the \(R_{7,12}\) rectangles and \(M\)
+specifies the eighth row.
+
+Theorem~\ref{thm:main} bounds each summand by \(576^3\). It remains
+to bound the number of choices for \(M\) for each \(P\). Since
+\(G_P\) has degree five, \eqref{eq:bregman} gives at most
+\(\lfloor120^{12/5}\rfloor=97\,731\) choices. Fixing the entries
+in two columns lets us track which available symbols lose two
+incident edges, leading to the following improvement.
 
 \begin{proposition}\label{prop:five}
 A 5-regular bipartite graph with twelve vertices in each part has at most
 \(97\,240\) perfect matchings.
 \end{proposition}
-The proof appears in Appendix~\ref{app:two}. For each reduced seven-row
-prefix, Proposition~\ref{prop:five} and Theorem~\ref{thm:main} bound the
-number of ordered completions by \(97\,240\cdot576^3\). The first-column
-entries of the last five rows are \(8,\ldots,12\) in some order.
-Permuting these rows gives orbits of size \(5!\), each containing exactly
-one reduced square. Hence
+The proof appears in Appendix~\ref{app:two}. Combining
+Proposition~\ref{prop:five} with Theorem~\ref{thm:main} bounds each
+inner sum by \(97\,240\cdot576^3\). Hence
 \begin{equation}\label{eq:R12}
  R_{12}\le \frac{R_{7,12}\cdot97\,240\cdot191\,102\,976}{5!}
                  <8.343\times10^{46}.
