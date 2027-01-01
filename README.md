@@ -43,6 +43,11 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/paper paper/l
 
 The build writes `build/paper/latin_square_four_rows.pdf`.
 
+## Licenses
+
+The Lean and Python source code is licensed under the [MIT License](LICENSE).
+The manuscript and accompanying documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
 ## Appendix
 
 ### Finite enumeration of cubic components
