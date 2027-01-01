@@ -119,12 +119,4 @@ theorem rectangle_attains_of_multiple {n : ℕ} (width : 4 ≤ n) (multiple : 4 
   rw [Nat.mul_div_cancel_left k (by decide : 0 < 4)]
   exact hcount
 
-theorem reduced12_bound_from_normalized_count {reduced prefixCount : ℕ}
-    (hprefix : prefixCount = Finite.reducedSevenAtTwelve)
-    (hcount : 120 * reduced ≤ prefixCount * 97240 * 576^3) :
-    reduced ≤ 83423325107037049841271220411324564197888491520 ∧ reduced < 8343*10^43 := by
-  rw [hprefix, Finite.reduced_twelve_arithmetic.1] at hcount
-  have hle : reduced ≤ 83423325107037049841271220411324564197888491520 := by omega
-  exact ⟨hle, hle.trans_lt Finite.reduced_twelve_arithmetic.2.1⟩
-
 end LatinSquareBound

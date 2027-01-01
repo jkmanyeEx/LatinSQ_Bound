@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the working manuscript if you use the results or the verification code."
+message: "Please cite the preprint if you use the results or the verification code."
 title: "LatinSQ_Bound computational supplement"
 type: software
 authors:
@@ -12,5 +12,4 @@ preferred-citation:
   authors:
     - given-names: Jong Geon
       family-names: Moon
-  year: 2026
-  url: https://github.com/jkmanyeEx/LatinSQ_Bound/blob/verification-2026-12-22/paper/latin_square_four_rows.pdf
+  year: 2027

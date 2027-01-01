@@ -2,12 +2,13 @@
 
 How many proper four-edge-colorings can a simple four-regular bipartite graph have? This repository contains the manuscript, its verification code, and the application to completing the last four rows of a Latin square.
 
-[Read the manuscript (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Citation](CITATION.cff)
+[Preprint revised January 1, 2027 (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification code (ZIP)](paper/latin_square_verification.zip) · [Citation](CITATION.cff)
 
 ## Main results
 
 - A simple four-regular bipartite graph with $n\ge4$ vertices in each part has at most $576^{n/4}$ proper edge colorings with four labeled colors. Equality holds precisely for disjoint unions of copies of $K_{4,4}$. The inequality is strict when $4\nmid n$.
-- Over all $8\times12$ Latin rectangles, the largest number of completions is **191,102,976**. Using the same reduced seven-row count, the bound for $R_{12}$ goes from approximately $5.03067\times10^{47}$ under row-by-row Brégman to less than $8.343\times10^{46}$ in the manuscript. [OEIS A401310](https://oeis.org/A401310)
+- An $(n-4)\times n$ Latin rectangle has at most $576^{n/4}$ completions. Equality holds exactly when the columns split into groups of four with the same four missing symbols in each group and disjoint missing sets across groups. Section 5 constructs such rectangles for every positive multiple of four.
+- Counting the last four rows together improves the unrounded row-by-row Brégman bound by a factor of $6^{n/12}$. For $8\times12$ Latin rectangles the maximum is **191,102,976** completions, one sixth of the row-by-row bound. Figure 4 gives an example and Appendix A gives a short proof for this order.
 
 ## Reproduce the finite checks
 
@@ -17,7 +18,7 @@ Run from the repository root with Python 3. The script uses the standard library
 python3 scripts/verify_four_rows.py
 ```
 
-The program compares [two ways to count edge colorings](#finite-enumeration-of-cubic-components) of small cubic bipartite graphs, checks the eight-row example and the two-column calculations, and evaluates the order-12 bound with exact arithmetic. A successful run ends with `All finite checks passed.` The general argument is in the manuscript.
+The program compares [two ways to count edge colorings](#finite-enumeration-of-cubic-components) of small cubic bipartite graphs, checks the eight-row example in Figure 4, and recomputes the component bounds in Table 1. A successful run ends with `All finite checks passed.` The general argument is in the manuscript.
 
 ## Build the Lean proofs
 
@@ -29,7 +30,7 @@ lake exe cache get
 lake build
 ```
 
-The cache command downloads precompiled Mathlib files. For subsequent builds, run `lake build` from `lean/`. The [Lean verification guide](lean/README.md) lists the results checked by Lean and the hypotheses each proof uses.
+The cache command downloads precompiled Mathlib files. For subsequent builds, run `lake build` from `lean/`. The [Lean verification guide](lean/README.md) lists the statements and their hypotheses. Both `four_row_general` and `four_row_twelve` use Brégman's degree-four bound with its equality criterion and Ivanov's bound for connected cubic graphs. For the general proof, `separated_block_estimate` derives the estimate for separated blocks from the row-degree form of Brégman's inequality. The construction and the count for Figure 4 are verified in `rectangle_attains_of_multiple` and `rectangle12_completion_count`.
 
 ## Build the manuscript
 

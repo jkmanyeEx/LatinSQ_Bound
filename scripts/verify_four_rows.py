@@ -1,16 +1,11 @@
 """Supplement to 'A sharp bound on four-edge-colorings of four-regular bipartite graphs'.
 
 From the repository root, run: python3 scripts/verify_four_rows.py
-The only external count is R_7_12 from James Staff, OEIS A401310.
 All graph inputs are generated here. All numerical comparisons are exact.
 """
 
-from fractions import Fraction
 from itertools import permutations, product
 from math import factorial
-
-
-R_7_12 = 538_711_617_897_018_863_809_985_500_686_581_760
 
 
 def check(actual, expected, description):
@@ -170,83 +165,13 @@ def check_eight_row_witness():
     return maximum
 
 
-def floor_root(number, degree):
-    """Largest integer whose degree-th power does not exceed number."""
-    low, high = 0, 1 << ((number.bit_length() + degree - 1) // degree)
-    while high - low > 1:
-        mid = (low + high) // 2
-        if mid**degree <= number:
-            low = mid
-        else:
-            high = mid
-    return low
-
-
-def check_two_column_table():
-    expected = {
-        1: ((3777, 4601, None), 97240),
-        2: ((3650, 4446, 5415), 97032),
-        3: ((3527, 4296, 5233), 97058),
-    }
-    totals = []
-    universe = set(range(12))
-    for overlap, target in expected.items():
-        left = set(range(5))
-        right = set(range(overlap)) | set(range(5, 10 - overlap))
-        common = left & right
-        floors = [None] * 3
-        weights = [0] * 3
-        total = 0
-        for first, second in product(left, right):
-            if first == second:
-                continue
-            chosen = {first, second}
-            j = len(chosen & common)
-            powered_bound = 1
-            for symbol in universe - chosen:
-                degree = 5 - int(symbol in left) - int(symbol in right)
-                powered_bound *= factorial(degree) ** (60 // degree)
-            bound = floor_root(powered_bound, 60)
-            if floors[j] is not None:
-                check(bound, floors[j], "equal bounds within an overlap type")
-            floors[j] = bound
-            weights[j] += 1
-            total += bound
-        s = overlap
-        check(weights, [(5 - s)**2, 2 * s * (5 - s), s * (s - 1)], "pair weights")
-        check((tuple(floors), total), target, f"overlap table at s={s}")
-        print(f"s={s}: weights {weights}, matching bound {total}")
-        totals.append(total)
-    derangements = sum(all(i != v for i, v in enumerate(p))
-                       for p in permutations(range(6)))
-    check(derangements**2, 70_225, "two six-by-six components")
-    return max(totals + [derangements**2])
-
-
 def main():
     check_cubic_table()
     check_component_table()
     check(factorial(4) * 13_824, 576**2, "McKay-Wanless width-eight conversion")
     four = check_eight_row_witness()
-    eighth = check_two_column_table()
-    numerator = R_7_12 * eighth * four
-    quotient, remainder = divmod(numerator, factorial(5))
-    check(remainder, 0, "normalization by 5!")
-    check(quotient, 83_423_325_107_037_049_841_271_220_411_324_564_197_888_491_520,
-          "upper bound for R_12")
-    check(quotient < 8343 * 10**43, True, "rounded scientific upper bound")
-    coarse = floor_root(120**12, 5)
-    check(coarse, 97_731, "single-row Bregman bound")
-    check(Fraction(coarse - eighth, coarse), Fraction(491, 97731), "relative reduction")
     check(24**3 * 6**4 * 2**6, 6 * four, "four-row improvement factor at order twelve")
-    baseline, rest = divmod(R_7_12 * coarse * 24**3 * 6**4 * 2**6, factorial(5))
-    check(rest, 0, "normalization of the row-by-row bound")
-    check(baseline, 503_067_358_249_846_025_382_801_993_542_934_655_509_492_400_128,
-          "integer row-by-row Bregman baseline")
-    check(Fraction(baseline, quotient), Fraction(6 * coarse, eighth), "baseline ratio")
     print(f"Eight-row witness: {four} completions")
-    print(f"Row-by-row order-twelve upper bound: {baseline}")
-    print(f"Reduced order-twelve upper bound: {quotient}")
     print("All finite checks passed.")
 
 

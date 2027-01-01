@@ -127,76 +127,8 @@ theorem witness_columns : ∀ (c : Fin 12) (x y : Fin 8),
 theorem witness_missing : ∀ (c s : Fin 12),
     (¬ ∃ r : Fin 8, witness r c = s) ↔ c.val / 4 = s.val / 4 := by native_decide
 
-/-- The exponent 60 clears the denominators of the three Brégman row factors. -/
-@[expose] def poweredBound (s j : Nat) : Nat :=
-  6^(20 * (s - j)) * 24^(15 * (8 + j - 2*s)) * 120^(12 * (2+s))
-
-@[expose] def floorCertificate (s j h : Nat) : Prop :=
-  h^60 ≤ poweredBound s j ∧ poweredBound s j < (h+1)^60
-
-instance (s j h : Nat) : Decidable (floorCertificate s j h) := by
-  unfold floorCertificate
-  infer_instance
-
-theorem two_column_floors :
-    floorCertificate 1 0 3777 ∧ floorCertificate 1 1 4601 ∧
-    floorCertificate 2 0 3650 ∧ floorCertificate 2 1 4446 ∧ floorCertificate 2 2 5415 ∧
-    floorCertificate 3 0 3527 ∧ floorCertificate 3 1 4296 ∧ floorCertificate 3 2 5233 :=
-  by decide +kernel
-
-def pairWeights (overlap : Nat) : List Nat :=
-  let outside := 5 - overlap
-  [outside^2, 2 * overlap * outside, overlap * (overlap-1)]
-
-def twoColumnTotal (s : Nat) (floors : List Nat) : Nat :=
-  (List.zipWith (· * ·) (pairWeights s) floors).sum
-
-def columnProfilesValid (overlap : Nat) : Bool :=
-  let first := List.range 5
-  let second := List.range overlap ++ (List.range (5-overlap)).map (5 + ·)
-  let profiles := first.flatMap fun a => (second.filter (· != a)).map fun b =>
-    let common := (if a < overlap then 1 else 0) + (if b < overlap then 1 else 0)
-    let remaining := (List.range 12).filter fun s => s != a && s != b
-    let degrees := remaining.map fun s =>
-      5 - (if first.contains s then 1 else 0) - (if second.contains s then 1 else 0)
-    (common, degrees)
-  ((List.range 3).map (fun j => (profiles.filter (fun p => p.1 == j)).length) == pairWeights overlap) &&
-    profiles.all fun (j, degrees) =>
-      (List.range 3).map (fun d => (degrees.filter (· == d+3)).length) == [overlap-j, 8+j-2*overlap, 2+overlap]
-
-theorem two_column_profiles : [1, 2, 3].all columnProfilesValid = true := by native_decide
-
-theorem two_column_totals :
-    twoColumnTotal 1 [3777, 4601, 0] = 97240 ∧
-    twoColumnTotal 2 [3650, 4446, 5415] = 97032 ∧
-    twoColumnTotal 3 [3527, 4296, 5233] = 97058 := by decide
-
-theorem two_derangement_components :
-    (matchings ((List.range 6).map fun i => 63 ^^^ (1 <<< i))).length = 265 ∧
-    (265 : Nat)^2 = 70225 ∧ 70225 < (97240 : Nat) := by native_decide
-
-/-- The sixth term of James Staff's published count of reduced seven-row rectangles. -/
-def reducedSevenAtTwelve : Nat := 538711617897018863809985500686581760
-
-theorem coarse_bregman_floor : (97731 : Nat)^5 ≤ 120^12 ∧ 120^12 < (97732 : Nat)^5 :=
-  by decide
-
-theorem reduced_twelve_arithmetic :
-    reducedSevenAtTwelve * 97240 * 576^3 = 120 * 83423325107037049841271220411324564197888491520 ∧
-    83423325107037049841271220411324564197888491520 < 8343 * (10 : Nat)^43 ∧
-    reducedSevenAtTwelve * 97731 * 576^3 = 120 * 83844559708307670897133665590489109251582066688 ∧
-    83844559708307670897133665590489109251582066688 < 839 * (10 : Nat)^44 := by decide
-
-theorem improvement_arithmetic :
-    (24 : Nat)^3 * 6^4 * 2^6 = 6 * 576^3 ∧ (97731 : Nat) - 97240 = 491 := by decide
-
-/-- Integer row-by-row Brégman baseline with the same seven-row input and 5! divisor.
-The second equality cross-multiplies the ratio of this bound to the revised bound. -/
-theorem rowwise_baseline_twelve :
-    reducedSevenAtTwelve * 97731 * 24^3 * 6^4 * 2^6 =
-      120 * 503067358249846025382801993542934655509492400128 ∧
-    (503067358249846025382801993542934655509492400128 : Nat) * 97240 =
-      83423325107037049841271220411324564197888491520 * 6 * 97731 := by decide
+/-- Counting the last four rows together improves the row-by-row bound sixfold at width 12. -/
+theorem four_row_improvement_twelve : (24 : Nat)^3 * 6^4 * 2^6 = 6 * 576^3 := by decide
 
 /-- The ordered version of the unordered width-eight maximum reported by
 McKay and Wanless, §6, Table 4. -/
