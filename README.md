@@ -4,7 +4,7 @@ How many proper four-edge-colorings can a simple four-regular bipartite graph ha
 
 [Preprint revised January 1, 2027 (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification code (ZIP)](paper/latin_square_verification.zip) · [Citation](CITATION.cff)
 
-Zenodo archive (version 1.0) · [DOI 10.5281/zenodo.25862054](https://doi.org/10.5281/zenodo.25862054)
+Zenodo archive · [Latest version (10.5281/zenodo.25862053)](https://doi.org/10.5281/zenodo.25862053) · [Version 1.0 (10.5281/zenodo.25862054)](https://doi.org/10.5281/zenodo.25862054)
 
 ## Main results
 
