@@ -225,6 +225,17 @@ gives
                  F_4(K_{4,4})=4!\,(3\cdot4+6\cdot2)=576 .
 \end{equation}
 
+For a four-regular bipartite graph \(G\), let \(\mathcal F_2(G)\) be the
+set of its spanning \(2\)-factors. Cao and Xiao~\cite[\S1.2]{CXFactors}
+give a sharp upper bound on \(|\mathcal F_2(G)|\). Grouping the colorings
+by the union \(H\) of the first two color classes gives the weighted count
+\[
+        F_4(G)=\sum_{H\in\mathcal F_2(G)}2^{c(H)+c(G-E(H))}.
+\]
+Indeed, colors \(1\) and \(2\) alternate on each cycle of \(H\), and
+colors \(3\) and \(4\) alternate on each cycle of \(G-E(H)\). Each
+cycle admits two choices, independently of all the others.
+
 If \(A\) is the biadjacency matrix of \(G\), then
 \(\per A=\sum_{\pi\in S_n}\prod_i A_{i,\pi(i)}=|\match(G)|\).
 For a square \(0\)-\(1\) matrix with positive row sums \(r_i\),
@@ -908,6 +919,10 @@ Some properties of nonnegative matrices and their permanents,
 X. Cao and W. Xiao, The two largest extension counts of Latin rectangles,
 preprint, version 2.0 (2026).
 \href{https://doi.org/10.5281/zenodo.25667252}{doi:10.5281/zenodo.25667252}.
+\bibitem{CXFactors}
+X. Cao and W. Xiao, Which regular graphs have the most regular factors?
+Preprint, version 3.0 (2026).
+\href{https://doi.org/10.5281/zenodo.25834511}{doi:10.5281/zenodo.25834511}.
 \bibitem{DDK}
 T. Dai, A. Divoux, and T. Kelly,
 Entropy bounds for perfect matchings in bipartite hypergraphs,
