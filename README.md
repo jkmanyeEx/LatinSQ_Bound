@@ -4,6 +4,8 @@ How many proper four-edge-colorings can a simple four-regular bipartite graph ha
 
 [Preprint revised January 1, 2027 (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification code (ZIP)](paper/latin_square_verification.zip) · [Citation](CITATION.cff)
 
+Zenodo archive (version 1.0) · [DOI 10.5281/zenodo.25862054](https://doi.org/10.5281/zenodo.25862054)
+
 ## Main results
 
 - A simple four-regular bipartite graph with $n\ge4$ vertices in each part has at most $576^{n/4}$ proper edge colorings with four labeled colors. Equality holds precisely for disjoint unions of copies of $K_{4,4}$. The inequality is strict when $4\nmid n$.
