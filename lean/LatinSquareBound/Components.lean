@@ -17,9 +17,9 @@ open Finset
   symm := ⟨by intro a b h; cases a <;> cases b <;> exact h⟩
   loopless := ⟨by intro a; cases a <;> exact id⟩
 
-private abbrev Fiber {X I : Type} (f : X → I) (i : I) := {x : X // f x = i}
+abbrev Fiber {X I : Type} (f : X → I) (i : I) := {x : X // f x = i}
 
-private def inFiber {L R I : Type} (G : Bipartite L R) (l : L → I) (r : R → I) (i : I) :
+@[expose] def inFiber {L R I : Type} (G : Bipartite L R) (l : L → I) (r : R → I) (i : I) :
     Bipartite (Fiber l i) (Fiber r i) := fun x y => G x.val y.val
 
 private def fiberMatching {L R I : Type} {G : Bipartite L R} {l : L → I} {r : R → I}
@@ -51,7 +51,7 @@ private theorem fiber_erase {L R I : Type} {G : Bipartite L R} {l : L → I} {r 
     (G x.val y.val ∧ (fiberMatching closed m i).val x ≠ y)
   simp only [ne_eq, Subtype.ext_iff, fiberMatching, Equiv.subtypeEquiv_apply]
 
-private def fiberFactors {L R I : Type} (d : ℕ) (G : Bipartite L R) (l : L → I) (r : R → I)
+def fiberFactors {L R I : Type} (d : ℕ) (G : Bipartite L R) (l : L → I) (r : R → I)
     (closed : ∀ x y, G x y → l x = r y) :
     OrderedFactors d G ≃ (∀ i, OrderedFactors d (inFiber G l r i)) := by
   induction d generalizing G with
@@ -75,7 +75,7 @@ private def fiberFactors {L R I : Type} (d : ℕ) (G : Bipartite L R) (l : L →
     exact (ih (eraseMatching G m) (fun x y h => closed x y h.1)).trans
       (Equiv.piCongrRight fun i => Equiv.cast (congrArg (OrderedFactors d) (fiber_erase closed m i)))
 
-private theorem regular_fiber {L R I : Type} [Fintype L] [Fintype R]
+theorem regular_fiber {L R I : Type} [Fintype L] [Fintype R]
     {G : Bipartite L R} [DecidableRel G] {l : L → I} {r : R → I}
     (closed : ∀ x y, G x y → l x = r y) {d : ℕ} (hreg : Regular G d)
     (i : I) [Fintype (Fiber l i)] [Fintype (Fiber r i)] [DecidableRel (inFiber G l r i)] :
@@ -111,16 +111,16 @@ theorem regular_balanced {L R : Type} [Fintype L] [Fintype R] {G : Bipartite L R
     simpa [h.1, h.2] using edgeCount
   exact (Nat.mul_right_cancel_iff hd).mp hmul
 
-private abbrev leftComponent {L R : Type} (G : Bipartite L R) (x : L) :=
+abbrev leftComponent {L R : Type} (G : Bipartite L R) (x : L) :=
   (asSimpleGraph G).connectedComponentMk (Sum.inl x)
 
-private abbrev rightComponent {L R : Type} (G : Bipartite L R) (y : R) :=
+abbrev rightComponent {L R : Type} (G : Bipartite L R) (y : R) :=
   (asSimpleGraph G).connectedComponentMk (Sum.inr y)
 
-private theorem in_same_component {L R : Type} {G : Bipartite L R} (x : L) (y : R) (e : G x y) :
+theorem in_same_component {L R : Type} {G : Bipartite L R} (x : L) (y : R) (e : G x y) :
     leftComponent G x = rightComponent G y := SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj e
 
-private theorem component_connected {L R : Type} (G : Bipartite L R)
+theorem component_connected {L R : Type} (G : Bipartite L R)
     (i : (asSimpleGraph G).ConnectedComponent) :
     (asSimpleGraph (inFiber G (leftComponent G) (rightComponent G) i)).Connected := by
   let label : (Fiber (leftComponent G) i ⊕ Fiber (rightComponent G) i) ≃ i :=
@@ -138,7 +138,7 @@ private theorem component_connected {L R : Type} (G : Bipartite L R)
 
 /-- Ivanov's Theorem 3.1(4) for connected simple cubic graphs, restricted to
 bipartite inputs. Regularity and simplicity force at least three vertices per part. -/
-def ConnectedCubicEstimate : Prop :=
+@[expose] def ConnectedCubicEstimate : Prop :=
   ∀ {L R : Type} [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]
     (G : Bipartite L R) [DecidableRel G],
     Regular G 3 → (asSimpleGraph G).Connected → factorCount 3 G ≤ Finite.cubicBound (Fintype.card L)
@@ -260,5 +260,172 @@ theorem four_row_bound_of_component_estimates {L R : Type} [Fintype L] [Fintype 
       ((factorCount 4 G : ℝ) = b^(2 * Fintype.card L) ↔ IsK44Union G) :=
   four_row_bound G (bregman G hreg).1 (bregman G hreg).2
     (fun m => cubic_residual_bound hreg m cubic) forced
+
+/-! V2. Use the actual sorted list of connected component widths, including
+multiplicities. This also gives a single reduction for the equality cases. -/
+
+@[expose] noncomputable def componentWidths {L R : Type} [Fintype L] [Fintype R]
+    (G : Bipartite L R) : List ℕ := by
+  classical
+  let C := (asSimpleGraph G).ConnectedComponent
+  letI : Fintype C := Fintype.ofFinite _
+  exact ((univ : Finset C).val.map fun i ↦ Nat.card (Fiber (leftComponent G) i)).sort (· ≤ ·)
+
+/-- A bound on connected inputs, with a necessary width condition for equality. -/
+@[expose] def ConnectedCap (d : ℕ) (cap : ℕ → ℕ) (ok : ℕ → Prop) : Prop :=
+  ∀ {L R : Type} [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]
+    (H : Bipartite L R) [DecidableRel H], Regular H d → (asSimpleGraph H).Connected →
+      factorCount d H ≤ cap (Fintype.card L) ∧
+        (factorCount d H = cap (Fintype.card L) → ok (Fintype.card L))
+
+/-- Multiply component bounds. An equality forces equality in every component. -/
+theorem component_profile {L R : Type} [Fintype L] [Fintype R]
+    [DecidableEq L] [DecidableEq R] (G : Bipartite L R) [DecidableRel G]
+    {d : ℕ} (hd : 0 < d) (reg : Regular G d) {cap : ℕ → ℕ} {ok : ℕ → Prop}
+    (pos : ∀ m, d ≤ m → 0 < cap m) (bound : ConnectedCap d cap ok) :
+    let p := componentWidths G
+    p.sum = Fintype.card L ∧ (∀ m ∈ p, d ≤ m) ∧ p.Pairwise (· ≤ ·) ∧
+      factorCount d G ≤ (p.map cap).prod ∧
+      (factorCount d G = (p.map cap).prod → ∀ m ∈ p, ok m) := by
+  classical
+  let C := (asSimpleGraph G).ConnectedComponent
+  let _ : Fintype C := Fintype.ofFinite _
+  let l := leftComponent G
+  let r := rightComponent G
+  let size (i : C) := Nat.card (Fiber l i)
+  let part := inFiber G l r
+  let value (i : C) := Nat.card (OrderedFactors d (part i))
+  have partreg (i : C) : Regular (part i) d := regular_fiber in_same_component reg i
+  have sizes (i : C) : size i = Fintype.card (Fiber l i) := Nat.card_eq_fintype_card
+  have lower (i : C) : d ≤ size i := by
+    rw [sizes]
+    have bal := regular_balanced hd (partreg i)
+    rcases (component_connected G i).nonempty with ⟨x | y⟩
+    · simpa only [(partreg i).1, ← bal] using card_le_univ (leftNeighbors (part i) x)
+    · simpa only [(partreg i).2] using card_le_univ (rightNeighbors (part i) y)
+  have each (i : C) : value i ≤ cap (size i) ∧ (value i = cap (size i) → ok (size i)) := by
+    rw [sizes, show value i = factorCount d (part i) from (factorCount_card d (part i)).symm]
+    exact bound (part i) (partreg i) (component_connected G i)
+  have sorted : (↑(componentWidths G) : Multiset ℕ) = (univ : Finset C).val.map size :=
+    Multiset.sort_eq _ _
+  have find (m) (h : m ∈ componentWidths G) : ∃ i : C, size i = m := by
+    have h' := Multiset.mem_coe.mpr h
+    rw [sorted, Multiset.mem_map] at h'
+    obtain ⟨i, _, hi⟩ := h'
+    exact ⟨i, hi⟩
+  have count : factorCount d G = ∏ i : C, value i := by
+    rw [factorCount_card, Nat.card_congr (fiberFactors d G l r in_same_component), Nat.card_pi]
+  have product : ((componentWidths G).map cap).prod = ∏ i : C, cap (size i) := by
+    rw [← Multiset.prod_coe, ← Multiset.map_coe, sorted, Multiset.map_map]
+    rfl
+  refine ⟨?_, ?_, Multiset.pairwise_sort _ _, ?_, ?_⟩
+  · rw [← Multiset.sum_coe, sorted]
+    change (∑ i : C, size i) = _
+    simp_rw [sizes]
+    rw [← Fintype.card_sigma]
+    exact Fintype.card_congr (Equiv.sigmaFiberEquiv l)
+  · intro m hm
+    obtain ⟨i, rfl⟩ := find m hm
+    exact lower i
+  · rw [count, product]
+    exact prod_le_prod fun i _ ↦ (each i).1
+  · intro he m hm
+    obtain ⟨i, rfl⟩ := find m hm
+    apply (each i).2
+    refine (each i).1.eq_or_lt.resolve_right fun lt ↦ ?_
+    rw [count, product, ← mul_prod_erase _ value (mem_univ i),
+      ← mul_prod_erase _ (fun j ↦ cap (size j)) (mem_univ i)] at he
+    have rest : (∏ j ∈ univ.erase i, value j) ≤ ∏ j ∈ univ.erase i, cap (size j) :=
+      prod_le_prod fun j _ ↦ (each j).1
+    have hp : 0 < ∏ j ∈ univ.erase i, cap (size j) :=
+      prod_pos fun j _ ↦ pos _ (lower j)
+    exact he.not_lt ((Nat.mul_le_mul_left _ rest).trans_lt (Nat.mul_lt_mul_of_pos_right lt hp))
+
+/-! Unequal block sizes occur at every width not divisible by four. -/
+
+private def side {X Y : Type} : X ⊕ Y → Bool := Sum.elim (fun _ ↦ false) (fun _ ↦ true)
+
+private def leftSide (X Y : Type) : X ≃ Fiber (side (X := X) (Y := Y)) false where
+  toFun x := ⟨.inl x, rfl⟩
+  invFun z := by
+    rcases z with ⟨x | y, h⟩
+    · exact x
+    · cases h
+  left_inv _ := rfl
+  right_inv := by rintro ⟨x | y, h⟩; · rfl
+                  cases h
+
+private def rightSide (X Y : Type) : Y ≃ Fiber (side (X := X) (Y := Y)) true where
+  toFun y := ⟨.inr y, rfl⟩
+  invFun z := by
+    rcases z with ⟨x | y, h⟩
+    · cases h
+    · exact y
+  left_inv _ := rfl
+  right_inv := by rintro ⟨x | y, h⟩; · cases h
+                  rfl
+
+/-- Disjoint union on two shores, with no assumption that the summands have equal width. -/
+@[expose] def disjointSum {X Y : Type} (G : Bipartite X X) (H : Bipartite Y Y) :
+    Bipartite (X ⊕ Y) (X ⊕ Y)
+  | .inl x, .inl y => G x y
+  | .inr x, .inr y => H x y
+  | _, _ => False
+
+theorem sum_count {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+    (d : ℕ) (G : Bipartite X X) (H : Bipartite Y Y) [DecidableRel G] [DecidableRel H]
+    [DecidableRel (disjointSum G H)] :
+    factorCount d (disjointSum G H) = factorCount d G * factorCount d H := by
+  let D := disjointSum G H
+  have closed : ∀ x y, D x y → side x = side y := by
+    rintro (x | x) (y | y) h <;> first | rfl | cases h
+  let K := inFiber D side side
+  have hl : relabel (K false) (leftSide X Y) (leftSide X Y) = G := by rfl
+  have hr : relabel (K true) (rightSide X Y) (rightSide X Y) = H := by rfl
+  rw [factorCount_card, factorCount_card, factorCount_card,
+    Nat.card_congr (fiberFactors d D side side closed), Nat.card_pi, Fintype.prod_bool, mul_comm]
+  have eqL := Nat.card_congr (relabelFactors d (K false) (leftSide X Y) (leftSide X Y))
+  have eqR := Nat.card_congr (relabelFactors d (K true) (rightSide X Y) (rightSide X Y))
+  rw [hl] at eqL
+  rw [hr] at eqR
+  exact congrArg₂ (· * ·) eqL eqR
+
+theorem regular_sum {X Y : Type} [Fintype X] [Fintype Y]
+    {G : Bipartite X X} {H : Bipartite Y Y} [DecidableRel G] [DecidableRel H]
+    [DecidableRel (disjointSum G H)] {d : ℕ} (g : Regular G d) (h : Regular H d) :
+    Regular (disjointSum G H) d := by
+  classical
+  let u : X ↪ X ⊕ Y := ⟨Sum.inl, Sum.inl_injective⟩
+  let v : Y ↪ X ⊕ Y := ⟨Sum.inr, Sum.inr_injective⟩
+  constructor
+  · rintro (x | x)
+    · have e : (leftNeighbors G x).map u = leftNeighbors (disjointSum G H) (.inl x) := by
+        ext (y | y) <;> simp [u, disjointSum]
+      rw [← e, card_map, g.1]
+    · have e : (leftNeighbors H x).map v = leftNeighbors (disjointSum G H) (.inr x) := by
+        ext (y | y) <;> simp [v, disjointSum]
+      rw [← e, card_map, h.1]
+  · rintro (y | y)
+    · have e : (rightNeighbors G y).map u = rightNeighbors (disjointSum G H) (.inl y) := by
+        ext (x | x) <;> simp [u, disjointSum]
+      rw [← e, card_map, g.2]
+    · have e : (rightNeighbors H y).map v = rightNeighbors (disjointSum G H) (.inr y) := by
+        ext (x | x) <;> simp [v, disjointSum]
+      rw [← e, card_map, h.2]
+
+theorem regular_relabel {X Y : Type} [Fintype X] [Fintype Y]
+    {G : Bipartite X X} [DecidableRel G] (e : Y ≃ X) [DecidableRel (relabel G e e)]
+    {d : ℕ} (reg : Regular G d) : Regular (relabel G e e) d := by
+  constructor
+  · intro x
+    have h : (leftNeighbors (relabel G e e) x).map e.toEmbedding = leftNeighbors G (e x) := by
+      ext y
+      simp [relabel]
+    rw [← card_map (f := e.toEmbedding), h, reg.1]
+  · intro y
+    have h : (rightNeighbors (relabel G e e) y).map e.toEmbedding = rightNeighbors G (e y) := by
+      ext x
+      simp [relabel]
+    rw [← card_map (f := e.toEmbedding), h, reg.2]
 
 end LatinSquareBound

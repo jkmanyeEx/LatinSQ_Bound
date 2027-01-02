@@ -1,20 +1,52 @@
-# Lean verification for the four-row bound
+# Lean verification of the exact maximum
 
-The project pins Lean 4 and Mathlib to `v4.36.0`. Build from `lean/` with `lake build`. On a fresh checkout, `lake exe cache get` obtains the matching Mathlib cache. The aggregate module `LatinSquareBound` imports the proof sources.
+The default target [LatinSquareBound](LatinSquareBound.lean) imports the new results and the earlier four-row argument. Lean and Mathlib are pinned to `v4.36.0`. In this directory run
 
-The table lists the main statements checked by the build and the hypotheses they use.
+```sh
+lake exe cache get
+lake build
+lake env lean CheckRecurrence.lean
+```
 
-| Manuscript result | Lean declaration | Input or remaining proof |
-| --- | --- | --- |
-| Small graph counts, cubic table, and component partitions at width 12 | `Finite.small_factorizations`, `Finite.cubic_table`, `Finite.partitions_complete`, `Finite.component_product_twelve` | For part sizes 4 through 7, `Finite.cubic_table` checks the number of distinct generated matrices and the maximum ordered count. The [README appendix](../README.md#finite-enumeration-of-cubic-components) explains why the enumeration covers every isomorphism class. |
-| Candidate blocks and the exceptional matching at width 12 | `candidate_eq_of_overlap`, `candidate_card_bound`, `surviving_four_unique` | The graph is 4-regular. |
-| Sharp bound at width 12 and the eight-row construction | `four_row_twelve`, `rectangle12_completion_count` | The upper bound takes `BregmanFourEstimate` and `ConnectedCubicEstimate`. The construction gives exactly `191102976` by multiplying the three `K₄,₄` counts. |
-| General four-row bound, equality and strictness | `four_row_general`, `four_row_strict_of_not_dvd`, `rectangle_attains_of_multiple` | The upper bound and its strict version use the row-degree form of Brégman's inequality in addition to the Brégman equality criterion and Ivanov bound. The construction supplies equality at every positive width divisible by four. |
-| Completions with at least four rows left and the bound for labeled Latin squares | `residual_regular`, `repeated_row_bound`, `labeled_square_bound` | The repeated bound applies to the residual graph. It uses the four-row bound and one-row Brégman estimates at degrees at least five. |
-| Four-row improvement at width 12 and the width-eight comparison | `Finite.four_row_improvement_twelve`, `Finite.width_eight_conversion` | The last four row-by-row factors at width 12 multiply to six times the sharp bound. At width eight the calculation orders the factors in McKay and Wanless's reported maximum. |
+On a fresh checkout the first command obtains the precompiled Mathlib files. [CheckRecurrence.lean](CheckRecurrence.lean) imports the built library, prints definitions and signatures and reports the axioms used by 45 declarations. To inspect a particular result, open `LatinSquareBound` and `LatinSquareBound.Recurrence`.
 
-`separated_block_estimate` restricts matchings to the graph remaining after their forced edges are fixed. It applies `BlockPacking.pack` to find separated blocks and `LocalMatching.LabeledBlock.count` to bound the number of extensions from the residual degree deficits. The proof checks the local pattern counts with `decide` and uses `BregmanEstimate` for Brégman's row-degree inequality. [Forcing.lean](LatinSquareBound/Forcing.lean) · [BlockPacking.lean](LatinSquareBound/BlockPacking.lean) · [LocalMatching.lean](LatinSquareBound/LocalMatching.lean)
+## Which theorems to inspect
 
-The published inputs are Brégman's inequality with its equality criterion and Ivanov's Theorem 3.1(4) for connected simple cubic bipartite graphs. Each appears as a hypothesis in the applicable statement. For a connected component on $2m$ vertices with $m\ge3$, Ivanov's bound is $2^m+8$ for even $m$ and $2^m+4$ for odd $m$. The reduction to the cubic weight is formalized in `cubic_numeric_bound` and the width-12 partition products in `Finite.component_table`. [Brégman](https://www.mathnet.ru/eng/dan37755) · [Equality criterion, Alon–Friedland](https://arxiv.org/abs/0803.2578) · [Ivanov](https://www.mathnet.ru/eng/znsl7026)
+[Main.lean](LatinSquareBound/Main.lean) instantiates the reductions. The definition `maximum n` is the supremum of counts attained by four-regular relations on two copies of `Fin n`. A relation has at most one edge per pair. [Certified.greatest](LatinSquareBound/Certified.lean) proves attainment and the upper bound. This distinguishes the recurrence for the actual maximum from `target_step`, which only manipulates the formula.
 
-Some finite enumerations use `native_decide`. Those declarations rely on Lean’s compiled evaluation. Use `#print axioms` on an imported declaration to inspect its dependencies. [Lean proof validation](https://lean-lang.org/doc/reference/latest/find/?domain=Verso.Genre.Manual.section&name=validating-proofs)
+| Statement | Declaration |
+|---|---|
+| Exact maximum and recurrence for $n\ge4$ | `Main.exact_maximum`, `Main.maximum_step` |
+| Uniqueness of the maximizing graph up to graph isomorphism | `Main.extremal_unique` |
+| $F_4(G)\le(449/100)^n$ for connected graphs of width $n\ge12$ | `Main.connected_rate` |
+| Maximum number of ordered completions of an $(n-4)\times n$ rectangle | `Main.rectangle_maximum` |
+| Bound on completions with $k+4\le n$ and on labeled Latin squares | `Main.prefix_bound`, `Main.square_bound` |
+| Inputs of the earlier reduction, and its second proof of both formulas | `Main.inputs`, `Main.weighted_maximum`, `Main.weighted_step` |
+
+The [extremal witnesses](LatinSquareBound/Extremal.lean) are explicit zero-one matrices. [Exact.lean](LatinSquareBound/Exact.lean) proves `target_attained` without upper-bound hypotheses. [Unique.lean](LatinSquareBound/Unique.lean) assembles the component isomorphisms, allowing the two shores to be interchanged. Uniqueness concerns the graph of missing incidences. Two Latin prefixes realizing that graph need not be identical.
+
+## Inputs from the literature
+
+The three propositions are explicit parameters. Their definitions and the complete citations are available in the source files and [manuscript](../paper/latin_square_four_rows.tex).
+
+| Proposition | Exact scope | Derived inside the project |
+|---|---|---|
+| [Bregman](LatinSquareBound/Literature.lean) | Row-degree bound on the permanent of a square zero-one matrix with positive row sums | `rows` handles empty matching sets. `four` recovers the degree-four equality implication. `Main.earlier` gives the one-row estimates at higher degrees. |
+| [Ivanov](LatinSquareBound/Main.lean) | At most $2^m+6+2(-1)^m$ labeled proper three-edge-colorings for connected simple cubic bipartite graphs of width $m\ge4$ | `cubic` converts the count and handles width three. |
+| [McKayWanless](LatinSquareBound/Seeds.lean) | Upper bounds of 224, 576, 13,824, 32,256, 129,024 and 331,776 unordered decompositions for widths 6 to 11, and uniqueness at equality | `ordered_count` accounts for the factor of 24 exactly once. `seeds` proves `InitialCases`, including strictness at connected widths 8 to 11. |
+
+Inputs to intermediate results can be seen in `#check` and `#print`. In particular, `Recurrence.maximum_step` in [Exact.lean](LatinSquareBound/Exact.lean) still states the reusable implication with `InitialCases` and `GraphInputs`. Its application in `Main.weighted_step` supplies both. No user-defined global axiom supplies any of the three literature statements.
+
+## Proof map
+
+1. [Components](LatinSquareBound/Components.lean) and [Reduction](LatinSquareBound/Reduction.lean) express the counts by actual connected components. The widths are the sorted list for the residual graph of the chosen first matching.
+2. [Star](LatinSquareBound/Star.lean) derives the $0.81$ bound on the normalized number of perfect matchings. [StarTable](LatinSquareBound/StarTable.lean) checks the finite incidence patterns. [Glue](LatinSquareBound/Glue.lean) applies [Cut.contraction_sq](LatinSquareBound/CutInequality.lean) to actual labelings. `Glue.factor_cut` and `Glue.matching_cut` cover colors and membership bits. [PiecesSmall](LatinSquareBound/PiecesSmall.lean) and [PiecesFive](LatinSquareBound/PiecesFive.lean) handle small doubles.
+3. [RateGraph](LatinSquareBound/RateGraph.lean) chooses a matching maximizing the residual coloring count. [RateCuts](LatinSquareBound/RateCuts.lean) supplies the caps for its very same partition. [Rates](LatinSquareBound/Rates.lean) proves both sequences of rational estimates and checks widths twelve and fifteen. The induction runs over successive estimates valid at all widths, so a double may be larger than its source.
+4. The alternative proof uses [RealCuts](LatinSquareBound/RealCuts.lean) to construct `Doubles` and `CutData`. Its `connected_strict` first applies [Bootstrap](LatinSquareBound/Bootstrap.lean) using a rough estimate for large doubles. [Weighted](LatinSquareBound/Weighted.lean) proves `matching_estimates` and `graph_inputs` from the event counts, forced matchings and two-piece cuts. [Recurrence](LatinSquareBound/Recurrence.lean) verifies the finite weighted bounds. The two proofs share lemmas, computations and literature inputs.
+5. [Exact](LatinSquareBound/Exact.lean) realizes every four-regular residual graph by a Latin rectangle via Hall's theorem. [Certified](LatinSquareBound/Certified.lean) identifies `AppendedRows` with ordered factorizations by a bijection. [Total](LatinSquareBound/Total.lean) allows a nonnegative bound for the last four rows. `Main.prefix_bound` and `Main.square_bound` instantiate it with the exact value $T(n)$.
+
+## Trust and reproduction
+
+The printed theorem types describe mathematical assumptions. The `#print axioms` output describes the dependencies of their proofs. The inspected results use only Lean's standard `propext`, `Classical.choice` and `Quot.sound` and, where finite decisions are compiled, the implementation-generated `native_decide` entries. The latter require trust in the compiler and evaluator. The package contains no project axiom or unfinished proof.
+
+The [Python checks](../scripts/verify_recurrence.py) use independent finite enumerations and exact arithmetic. They do not establish the literature theorems.

@@ -1,49 +1,76 @@
-# A sharp bound on four-edge-colorings of four-regular bipartite graphs
+# The maximum number of four-edge-colorings of a four-regular bipartite graph
 
-How many proper four-edge-colorings can a simple four-regular bipartite graph have? This repository contains the manuscript, its verification code, and the application to completing the last four rows of a Latin square.
+**Version 2.0 · January 2, 2027 · Jong Geon Moon**
 
-[Preprint revised January 1, 2027 (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification code (ZIP)](paper/latin_square_verification.zip) · [Citation](CITATION.cff)
+[Manuscript (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification archive](https://zenodo.org/records/25894915/files/latin_square_verification.zip?download=1) · [Lean verification guide](lean/README.md) · [Citation](CITATION.cff)
 
-Zenodo archive · [Latest version (10.5281/zenodo.25862053)](https://doi.org/10.5281/zenodo.25862053) · [Version 1.2 (10.5281/zenodo.25863492)](https://doi.org/10.5281/zenodo.25863492)
+Version 2.0 determines the exact maximum and the maximizing graph in every residue class. [Version 1.2](https://doi.org/10.5281/zenodo.25863492) gives the bound $576^{n/4}$ and characterizes equality.
+
+Please cite version 2.0 using [10.5281/zenodo.25894915](https://doi.org/10.5281/zenodo.25894915). The [DOI for all versions](https://doi.org/10.5281/zenodo.25862053) resolves to the latest version.
 
 ## Main results
 
-- A simple four-regular bipartite graph with $n\ge4$ vertices in each part has at most $576^{n/4}$ proper edge colorings with four labeled colors. Equality holds precisely for disjoint unions of copies of $K_{4,4}$. The inequality is strict when $4\nmid n$.
-- An $(n-4)\times n$ Latin rectangle has at most $576^{n/4}$ completions. Equality holds exactly when the columns split into groups of four with the same four missing symbols in each group and disjoint missing sets across groups. Section 5 constructs such rectangles for every positive multiple of four.
-- Counting the last four rows together improves the unrounded row-by-row Brégman bound by a factor of $6^{n/12}$. For $8\times12$ Latin rectangles the maximum is **191,102,976** completions, one sixth of the row-by-row bound. Figure 4 gives an example and Appendix A gives a short proof for this order.
+Write $F_4(G)$ for the number of proper edge colorings with four labeled colors. Let $M(n)$ be its maximum over simple four-regular bipartite graphs with $n$ vertices in each part. For $n=4q+r$ with $q\ge1$ and $0\le r<4$,
 
-## Reproduce the finite checks
+$$
+M(n)=T(n)=576^{q-1}c_r,\qquad M(n+4)=576M(n).
+$$
 
-Run from the repository root with Python 3. The script uses the standard library and generates its graph inputs locally.
+The maximizing graph consists of $q-1$ copies of $K_{4,4}$ and one copy of $H_{4+r}$. It is unique up to graph isomorphism. Take complements inside the corresponding complete bipartite graph and let $I_j$ be a perfect matching on two parts of size $j$.
+
+| $r$ | $H_{4+r}$ | $c_r$ |
+|---:|---|---:|
+| 0 | $K_{4,4}$ | 576 |
+| 1 | $K_{5,5}-I_5$ | 1,344 |
+| 2 | $\overline{3K_{2,2}}$ | 5,376 |
+| 3 | $\overline{K_{3,3}\sqcup (K_{4,4}-I_4)}$ | 13,824 |
+
+For connected graphs of width $n\ge12$, the paper proves $F_4(G)\le(449/100)^n$. A separate estimate at width fifteen gives strict inequality against $T(15)$ even there. The proof chooses a first perfect matching that maximizes the number of colorings left on the cubic graph. It combines two bounds for this same partition and improves a rate at all widths simultaneously. The supplement also proves the recurrence by weighting first matchings.
+
+The maximum number of completions of an $(n-4)\times n$ Latin rectangle is $T(n)$. Equality depends only on the graph of missing column-symbol incidences. Many prefixes can have the same graph. For example, Figure 3 attains **191,102,976** completions at width twelve.
+
+## What the Lean theorems assume
+
+[Main.lean](lean/LatinSquareBound/Main.lean) gives the final statements with three explicit literature inputs.
+
+1. [Brégman's permanent bound](https://www.mathnet.ru/eng/dan37755) for square zero-one matrices with positive row sums. The degree-four equality criterion is derived in Lean.
+2. [Ivanov, Theorem 3.1(4)](https://www.mathnet.ru/eng/znsl7026) for connected simple cubic bipartite graphs of width $m\ge4$. Lean handles $K_{3,3}$ directly.
+3. [McKay and Wanless, §6](https://arxiv.org/pdf/0909.2101#page=7) and [Table 4](https://arxiv.org/pdf/0909.2101#page=9) for the degree-four unordered maxima at widths six through eleven and uniqueness up to isomorphism. Lean derives the conversion by $4!$ and strictness for connected graphs at widths eight through eleven.
+
+The graph cuts, doubled graphs, finite estimates, extremal constructions and completion counts are proved in the project. Some finite decisions use `native_decide` and rely on Lean's compiler. The [verification guide](lean/README.md) explains how to inspect both the hypotheses and the axiom reports.
+
+## Reproduce the checks
+
+The archive `paper/latin_square_verification.zip` contains the source tree required for these commands, including the paper and its sources. Run from the repository root or the extracted directory. The two scripts need only Python 3.10 or newer and its standard library. Keep assertions enabled.
 
 ```sh
-python3 scripts/verify_four_rows.py
+python3 -B scripts/verify_recurrence.py
+python3 -B scripts/verify_four_rows.py
 ```
 
-The program compares [two ways to count edge colorings](#finite-enumeration-of-cubic-components) of small cubic bipartite graphs, checks the eight-row example in Figure 4, and recomputes the component bounds in Table 1. A successful run ends with `All finite checks passed.` The general argument is in the manuscript.
+The [v2 checker](scripts/verify_recurrence.py) uses exact rational comparisons and an independent count by pairs of 2-factors. It checks the two sequences of rates, all 26 partitions at widths twelve and fifteen, the small graphs, the 862 local patterns, and the finite estimates in the weighted proof. It also enumerates the extremizers at widths six and seven. The full enumeration at widths eight through eleven is taken from the cited paper. The [earlier checker](scripts/verify_four_rows.py) retains the cubic enumeration and the width-twelve witness.
 
-## Build the Lean proofs
-
-Install [Elan](https://lean-lang.org/install/manual/) to manage the Lean toolchain. The project pins Lean and Mathlib to `v4.36.0`. On a fresh checkout, run these commands from the repository root.
+Install [Elan](https://lean-lang.org/install/manual/) and run the following commands from the root. The project pins Lean and Mathlib to `v4.36.0`. On first use Lake needs access to the dependencies recorded in [the manifest](lean/lake-manifest.json).
 
 ```sh
 cd lean
 lake exe cache get
 lake build
+lake env lean CheckRecurrence.lean
 ```
 
-The cache command downloads precompiled Mathlib files. For subsequent builds, run `lake build` from `lean/`. The [Lean verification guide](lean/README.md) lists the statements and their hypotheses. Both `four_row_general` and `four_row_twelve` use Brégman's degree-four bound with its equality criterion and Ivanov's bound for connected cubic graphs. For the general proof, `separated_block_estimate` derives the estimate for separated blocks from the row-degree form of Brégman's inequality. The construction and the count for Figure 4 are verified in `rectangle_attains_of_multiple` and `rectangle12_completion_count`.
+The last command prints theorem signatures, definitions of the inputs and axiom dependencies. Start with `Main.maximum_step` for the recurrence, `Main.weighted_step` for its alternative proof and `Main.inputs` for the hypotheses of the weighted reduction.
 
 ## Build the manuscript
 
-Run from the repository root with `latexmk` and a TeX distribution that provides `pdflatex` and the packages imported in the source.
+The [source](paper/latin_square_four_rows.tex) contains the figures and bibliography. With a TeX installation including `amsart`, TikZ, `placeins` and `latexmk`, run from the root.
 
 ```sh
 mkdir -p build/paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/paper paper/latin_square_four_rows.tex
 ```
 
-The build writes `build/paper/latin_square_four_rows.pdf`.
+The result is `build/paper/latin_square_four_rows.pdf`.
 
 ## Licenses
 

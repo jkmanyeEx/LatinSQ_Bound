@@ -1,17 +1,23 @@
 cff-version: 1.2.0
-message: "Please cite the preprint if you use the results or the verification code."
-title: "LatinSQ_Bound computational supplement"
+message: "Please cite the version 2.0 preprint if you use the results or the verification code."
+title: "The maximum number of four-edge-colorings of a four-regular bipartite graph — computational supplement"
 type: software
+version: "2.0"
+date-released: "2027-01-02"
+repository-code: https://github.com/jkmanyeEx/LatinSQ_Bound
+license: MIT
 authors:
   - given-names: Jong Geon
     family-names: Moon
-repository-code: https://github.com/jkmanyeEx/LatinSQ_Bound
+    orcid: "https://orcid.org/0009-0008-0280-4164"
 preferred-citation:
-  type: unpublished
-  title: "A sharp bound on four-edge-colorings of four-regular bipartite graphs"
+  type: article
+  status: preprint
+  title: "The maximum number of four-edge-colorings of a four-regular bipartite graph"
   authors:
     - given-names: Jong Geon
       family-names: Moon
+      orcid: "https://orcid.org/0009-0008-0280-4164"
   year: 2027
-  version: "1.2"
-  doi: "10.5281/zenodo.25863492"
+  version: "2.0"
+  doi: "10.5281/zenodo.25894915"

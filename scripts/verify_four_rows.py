@@ -1,4 +1,4 @@
-"""Supplement to 'A sharp bound on four-edge-colorings of four-regular bipartite graphs'.
+"""Cubic enumeration and the width-twelve example retained from version 1.2.
 
 From the repository root, run: python3 scripts/verify_four_rows.py
 All graph inputs are generated here. All numerical comparisons are exact.

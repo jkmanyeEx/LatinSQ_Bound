@@ -28,7 +28,7 @@ instance {L R : Type*} [DecidableEq R] {G : Bipartite L R} [DecidableRel G]
   | 0, G => PLift (∀ x y, ¬ G x y)
   | d + 1, G => Σ m : PerfectMatching G, OrderedFactors d (eraseMatching G m)
 
-def factorRows {L R : Type} : {d : ℕ} → {G : Bipartite L R} →
+@[expose] def factorRows {L R : Type} : {d : ℕ} → {G : Bipartite L R} →
     OrderedFactors d G → Fin d → (L ≃ R)
   | 0, _, _ => Fin.elim0
   | _ + 1, _, ⟨m, fs⟩ => Fin.cons m.val (factorRows fs)

@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs}
-\usepackage{tikz,needspace}
+\usepackage{tikz,placeins}
 \usetikzlibrary{arrows.meta}
 \setlength{\intextsep}{9pt plus 6pt minus 4pt}
 \usepackage[expansion=false]{microtype}
@@ -13,9 +13,9 @@
 \usepackage[hidelinks,unicode,pdfdisplaydoctitle,bookmarksnumbered]{hyperref}
 \usepackage[figure]{hypcap}
 \hypersetup{
-  pdftitle={A sharp bound on four-edge-colorings of four-regular bipartite graphs},
+  pdftitle={The maximum number of four-edge-colorings of a four-regular bipartite graph},
   pdfauthor={Jong Geon Moon},
-  pdfsubject={Preprint on ordered one-factorizations of four-regular bipartite graphs},
+  pdfsubject={Version 2.0 on extremal ordered one-factorizations and Latin rectangles (doi:10.5281/zenodo.25894915)},
   pdfkeywords={edge coloring, regular bipartite graph, one-factorization, Latin rectangle, permanent},
   pdflang={en-US}
 }
@@ -44,88 +44,130 @@
   row arrow/.style={-{Stealth[length=1.9mm,width=1.55mm]},line width=.55pt}
 }
 
-\title[Four-edge-colorings of regular bipartite graphs]{A sharp bound on four-edge-colorings\\
-of four-regular bipartite graphs}
+\title[Four-edge-colorings of regular bipartite graphs]{The maximum number of four-edge-colorings\\
+of a four-regular bipartite graph}
 \author[J. Moon]{Jong Geon Moon}
 \address{Korea Science Academy of KAIST, Busan, Republic of Korea}
 \subjclass[2020]{Primary 05C15; Secondary 05C70, 05B15, 15A15}
 \keywords{Edge coloring, regular bipartite graph, one-factorization, Latin rectangle, permanent}
-\date{First draft November 27, 2026. Revised January 1, 2027}
+\date{First draft November 27, 2026. Version 2.0, January 2, 2027}
 
 % Keep the introduction together on the title page.
 \AddToHook{cmd/@settitle/before}{\global\topskip=14pt\relax}
 \begin{document}
 \begin{abstract}
-We prove that a simple four-regular bipartite graph with \(n\) vertices
-in each part has at most \(576^{n/4}\) proper edge colorings with four
-labeled colors. Equality holds precisely for disjoint unions of copies
-of \(K_{4,4}\). The proof assigns each perfect matching a weight that
-grows exponentially with the number of \(K_{3,3}\) components left
-after its removal. Interpreting the four color classes as the last
-four rows of a Latin square gives the same bound on the number of
-completions of an \((n-4)\times n\) Latin rectangle. This improves
-the row-by-row Br\'egman bound by a factor of \(6^{n/12}\). We construct rectangles
-attaining the bound for every \(n\) divisible by four. In particular,
-the maximum number of completions of an \(8\times12\) Latin rectangle
-is \(191\,102\,976\).
+We determine the maximum number \(M(n)\) of proper edge colorings
+with four labeled colors of a simple four-regular bipartite graph
+with \(n\) vertices in each part. For every \(n\ge4\),
+\(M(n+4)=576M(n)\), with initial values \(576\), \(1344\), \(5376\)
+and \(13824\). The maximizer is unique up to isomorphism.
+Except for at most one component of part size five, six or seven,
+all its components are copies of \(K_{4,4}\). We prove that a connected
+graph of part size \(n\ge12\) has at most \(4.49^n\) colorings by
+combining a bound on cubic graphs with a reflection argument across
+a matching cut. The same formula for \(M(n)\) gives the maximum
+number of completions of an \((n-4)\times n\) Latin rectangle.
 \end{abstract}
 \maketitle
 
-\section{Introduction}\label{sec:intro}
+\section{Introduction}
 Let \(F_d(G)\) be the number of proper edge colorings of a \(d\)-regular
 graph \(G\) with the labeled colors \(1,\ldots,d\). Each vertex meets
 one edge of each color, so the color classes form an ordered decomposition
-of \(E(G)\) into perfect matchings. We determine a sharp upper bound in
-degree four for finite simple bipartite graphs.
+of \(E(G)\) into perfect matchings. Unless stated otherwise, graphs
+are finite, simple and bipartite. We call the size of either part of a regular bipartite graph
+of positive degree its \emph{width}. Write \(M(n)\) for the largest
+value of \(F_4(G)\) at width \(n\) and degree four.
+
+Write \(I_j\) for a perfect matching of \(K_{j,j}\), and take each
+complement inside the complete bipartite graph of the indicated width.
+The following four graphs determine all the maxima.
+\[
+\begin{array}{ll}
+ H_4=K_{4,4}, & H_5=K_{5,5}-I_5,\\[2pt]
+ H_6=\overline{3K_{2,2}},&
+ H_7=\overline{K_{3,3}\sqcup(K_{4,4}-I_4)}.
+\end{array}
+\]
 
 \begin{theorem}\label{thm:main}
-Let \(G\) be a simple four-regular bipartite graph with \(n\ge4\) vertices
-in each part. Then
-\[
-                   F_4(G)\le 576^{n/4}.
-\]
-Equality holds if and only if \(G\) is a disjoint union of copies of
-\(K_{4,4}\). Thus the bound is attained for every \(n\) divisible by
-four, and is strict for every graph when \(4\nmid n\).
+Let \(n=4q+r\), where \(q\ge1\) and \(0\le r<4\). Then
+\begin{equation}\label{eq:target}
+ M(n)=T(n):=576^{q-1}c_r,\qquad
+ (c_0,c_1,c_2,c_3)=(576,1344,5376,13824).
+\end{equation}
+A simple four-regular bipartite graph of width \(n\) attains this
+value if and only if it is isomorphic to
+\((q-1)K_{4,4}\sqcup H_{4+r}\). In particular,
+\(M(n+4)=576M(n)\) for every \(n\ge4\).
 \end{theorem}
 
 Dai, Divoux, and Kelly~\cite[p.~4]{DDK} ask which \(D\)-regular graphs
 on a given number of vertices maximize the number of proper
 \(q\)-edge-colorings for \(q\ge D\). In particular, when the order is
 divisible by \(2D\), they ask whether a union of copies of \(K_{D,D}\)
-attains the maximum.
-Theorem~\ref{thm:main} answers their question for simple bipartite
-graphs on \(2n\) vertices when \(D=q=4\) and \(4\mid n\), and
-characterizes all graphs attaining the maximum in this class.
+attains the maximum. Theorem~\ref{thm:main} settles the case \(D=q=4\)
+in the bipartite class for every possible order.
 
-McKay and Wanless~\cite[\S6, Table~4]{MW05} computed extremal numbers of
-unordered one-factorizations for regular bipartite graphs with up to
-eleven vertices in each part. For \(n=8\) and \(d=4\), they found a
-maximum of \(13\,824\), attained uniquely up to isomorphism by the disjoint
-union of two copies of \(K_{4,4}\). Ordering the four distinct factors gives
-\(4!\cdot13\,824=331\,776=576^2\), the value in Theorem~\ref{thm:main}.
-The first multiple of four beyond the range of their enumeration is
-\(n=12\). For the related problem of extending a \(k\times n\) Latin
-rectangle by one row, see McKay and Wanless~\cite{MW98} and, for
-\(k\mid n\), the preprints of Cao and Xiao~\cite{CX} and Sheng~\cite{Sheng}.
+In degree four, McKay and Wanless~\cite[\S6, Table~4]{MW05} computed
+the maximum number of unordered one-factorizations through width
+eleven and found a unique maximizer at each width. Ordering the factors
+multiplies the count by \(4!\). An earlier version of this
+paper~\cite{Moon} gave the bound \(F_4(G)\le576^{n/4}\), with equality
+precisely for unions of copies of \(K_{4,4}\). Together these results
+leave \(M(n)\) and the maximizing graph undetermined for \(n\ge13\)
+with \(4\nmid n\).
 
-In a completion of an \((n-4)\times n\) Latin rectangle, the four
-colors correspond to the four new rows. A row-by-row bound ignores
-how the choice of the first of these rows affects the number of ways
-to fill the other three. We capture this dependence by weighting the
-first perfect matching.
+For perfect matchings, Wanless~\cite[Theorem~7]{Wanless} proved a
+related periodicity theorem. For fixed \(d\) and all sufficiently
+large \(n\), a \(d\)-regular bipartite graph \(G\) maximizes the number
+of perfect matchings at width \(n\) if and only if \(G\sqcup K_{d,d}\)
+does so at width \(n+d\). For \(d=4\) the multiplier is \(4!=24\).
+Theorem~\ref{thm:main} gives the multiplier \(576\) for ordered
+one-factorizations from width four onward. In \(F_4(G)\) each first
+matching \(M\) has weight \(F_3(G-M)\). At widths ten and eleven the
+two problems have different maximizers~\cite[\S6]{MW05}.
 
-Among the components left by the first matching, only \(K_{3,3}\)
-can exceed the per-vertex bound supplied by \(K_{4,4}\) with one
-matching deleted. For such a component to occur, the first matching
-must contain all six edges leaving its vertices.
-Section~\ref{sec:cubic} identifies the copies that can occur, and
-Section~\ref{sec:weighted} counts the matchings that leave them.
-Section~\ref{sec:consequences} characterizes the rectangles attaining
-the bound and constructs examples for every \(n\) divisible by four.
+Bessy and Havet~\cite{BH} allow parallel edges and impose no
+bipartiteness condition. For connected \(d\)-regular graphs on \(2n\)
+vertices with \(d\ge3\), they proved the sharp bound
+\(F_d(G)\le d((d-1)!)^n\). In degree four this gives \(4\cdot6^n\),
+attained by tripling alternate edges of a cycle of length \(2n\).
+For simple bipartite graphs we obtain the following estimate.
+
+\begin{theorem}\label{thm:rate}
+If \(G\) is connected, four-regular and bipartite of width \(n\ge12\),
+then \(F_4(G)\le 4.49^n\).
+\end{theorem}
+
+Since \(4.49<576^{1/4}\), Theorem~\ref{thm:rate} gives an exponential
+loss for connected graphs. It implies the strict inequality
+\(F_4(G)<T(n)\) for all \(n\ge12\) except possibly \(n=15\).
+We handle that width in the course of the proof.
+
+We bound \(F_4(G)\) by the number of first matchings times the
+largest number of extensions of any one of them. We estimate the
+first factor in Section~\ref{sec:star}. For a matching \(M\) attaining
+the second, we apply Ivanov's theorem to the cubic components of
+\(G-M\). This estimate can be weak when many components are small.
+Section~\ref{sec:cut} uses the same partition to obtain a second
+bound by reflecting each piece across its boundary. In
+Section~\ref{sec:rates} we combine the bounds to improve an exponential
+estimate at all widths simultaneously. This allows a reflected piece
+to be larger than \(G\).
+
+For a Latin rectangle, appending one row amounts to choosing a perfect
+matching, while a completion specifies an ordered one-factorization.
+McKay and Wanless~\cite{MW98} studied the maximum number of one-row
+extensions of a \(k\times n\) rectangle. Cao and Xiao~\cite{CX} and
+Sheng~\cite{Sheng} treat the case \(k\mid n\). With four rows missing,
+maximizing the number of choices for the next row is insufficient
+to maximize the number of completions, as the examples at widths ten
+and eleven show. Section~\ref{sec:consequences} determines the latter
+maximum for every \(n\ge4\).
 
 \section{Ordered one-factorizations}\label{sec:graph}
-All graphs below are finite, simple, and bipartite. A \(k\times n\)
+A \(k\times n\)
 Latin rectangle \(P\) on \([n]=\{1,\ldots,n\}\) has a permutation of
 \([n]\) in each row and distinct entries in each column. Its residual
 graph \(G_P\) joins column \(x\) to symbol \(y\) if that column lacks
@@ -136,7 +178,7 @@ occurs in \(n-d\) distinct columns. In a completion, color \(xy\) by
 \(i\) if the \(i\)th appended row has symbol \(y\) in column \(x\).
 Conversely, each color class of a proper \(d\)-edge-coloring is a
 perfect matching and hence specifies one appended row. This gives the
-bijection of Hong and Mikl\'os~\cite{HM} (Observation~4.1 in the preprint).
+bijection of Hong and Mikl\'os~\cite[Observation~4.1]{HM}.
 
 Write \(\match(G)\) for the set of perfect matchings. If \(M\in\match(G)\),
 \(G-M\) denotes deletion of its edges, retaining every vertex. Thus
@@ -243,516 +285,574 @@ Br\'egman's inequality~\cite{Bregman} gives
 \begin{equation}\label{eq:bregman}
                   \per A\le\prod_i(r_i!)^{1/r_i}.
 \end{equation}
-Equality holds exactly for direct sums of square all-ones matrices, up
-to independent row and column permutations~\cite{AF}. In particular,
-the upper bound for a 4-regular graph is \(24^{n/4}\), and equality
-characterizes disjoint unions of \(K_{4,4}\).
 
-\Needspace{6\baselineskip}
-The equality condition also explains a loss in applying
-\eqref{eq:bregman} to successive rows. If the bound is attained in
-degree four, deleting any perfect matching leaves a connected cubic
-graph in each copy of \(K_{4,4}\). Indeed, any two vertices in the
-same part of a copy still have two common neighbors. Equality in
-degree three would require a union of copies of \(K_{3,3}\).
-Thus the first two bounds cannot be attained successively.
+At degree four this gives \(|\match(G)|\le b^n\) with
+\(b=24^{1/4}\). The equality condition in~\eqref{eq:bregman}
+also characterizes unions of \(K_{4,4}\) in this case~\cite{AF}.
+We will need a quantitative loss for connected graphs.
 
-\Needspace*{8\baselineskip}
-\section{The cubic residual graph}\label{sec:cubic}
-Put \(b=24^{1/4}\). The target in Theorem~\ref{thm:main} is \(b^{2n}\),
-and by~\eqref{eq:bregman} the sum in~\eqref{eq:recursion} has at most
-\(b^n\) terms when \(d=4\). It would therefore suffice to have
-\(F_3(G-M)\le b^n\) for every first matching \(M\). This is exact
-for \(K_{4,4}\), where each of the 24 first matchings leaves
-24 ordered factorizations by symmetry and~\eqref{eq:four}.
+\subsection{Initial values and reduction to connected graphs}
+At width four or five the bipartite complement has degree zero
+or one, so there is only one graph up to isomorphism.
+Table~\ref{tab:initial} extends~\eqref{eq:four} to the other small
+witnesses. To reproduce the second row, delete each perfect matching
+in turn, using
+\eqref{eq:recursion} down to the alternating-cycle count. Equivalently,
+use the sum over \(2\)-factors above. In the last row we give the
+numbers of unordered decompositions at the maximum from
+McKay and Wanless~\cite[\S6, Table~4]{MW05}. The four factors are
+distinct. Ordering them multiplies the count by \(4!\) once for
+the whole graph, even if it is disconnected.
 
-By multiplicativity, we can test this bound on each component of
-\(G-M\), comparing its contribution with \(b^m\) when it has \(m\)
-vertices in each part. The only exception is \(K_{3,3}\). We write
-\(\rho=12/b^3=(3/2)^{1/4}\) for the factor by which its contribution
-exceeds the comparison value.
+\begin{table}[htbp]
+\centering
+\caption{Small witnesses and the enumerated maxima.}\label{tab:initial}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Width \(n\)&4&5&6&7&8&9&10&11\\
+\midrule
+\(F_4(H_n)\)&576&1\,344&5\,376&13\,824&--&--&--&--\\
+Maximum of \(F_4/24\) in~\cite{MW05}&--&--&224&576&13\,824&32\,256&129\,024&331\,776\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{lemma}\label{lem:cubic}
-Let \(H\) be a 3-regular bipartite graph with \(n\) vertices in each part,
-and let \(k(H)\) be the number of components isomorphic to \(K_{3,3}\).
-Then \(F_3(H)\le b^n\rho^{k(H)}\).
+It follows that \(M(n)=T(n)\) for \(4\le n\le11\). Indeed,
+\(H_n\) realizes the first four values and \(K_{4,4}\sqcup H_{n-4}\)
+realizes the next four. By the uniqueness statement in the first
+paragraph of \S6 of~\cite{MW05}, every connected graph of width
+eight through eleven has strictly fewer than \(T(n)\) colorings.
+The column headed \(\#\) in their table concerns the minimum.
+
+\begin{lemma}\label{lem:join}
+For \(a,d\ge4\) we have \(T(a)T(d)\le T(a+d)\). Equality holds
+precisely when at least one of \(a,d\) is divisible by four.
 \end{lemma}
 \begin{proof}
-Consider a connected component with \(m\) vertices in each part.
-Simplicity gives \(m\ge3\). When \(m=3\), the component is \(K_{3,3}\).
-Each of its six perfect matchings leaves a 6-cycle, so it contributes
-\(12=b^3\rho\).
+For \(i=a\bmod 4\) and \(j=d\bmod4\), the ratio of the left side
+to the right side is
+\[
+ \frac{c_i c_j}{576^{1+\lfloor(i+j)/4\rfloor} c_{(i+j)\bmod4}} .
+\]
+It is one if \(ij=0\). Substituting the four values in
+\eqref{eq:target} gives a ratio less than one for
+\(1\le i\le j\le3\).
+\end{proof}
 
-Ivanov~\cite[Theorem~3.1(4)]{Ivanov} bounds the number of proper
-colorings with three labeled colors of a connected simple cubic graph on
-\(2m\) vertices, for \(m\ge3\), by
+By Table~\ref{tab:initial} and multiplicativity,
+\((q-1)K_{4,4}\sqcup H_{4+r}\) has \(T(n)\) colorings. It remains
+to show that \(F_4(G)<T(n)\) for every connected four-regular \(G\)
+of width \(n\ge12\). This would restrict the components of a maximizer
+to widths four through seven. By Lemma~\ref{lem:join}, at most one
+could have width greater than four.
+
+\section{The number of first matchings}\label{sec:star}
+If \(G\) is connected and four-regular with \(n>4\), the equality
+condition in~\eqref{eq:bregman} gives \(|\match(G)|<b^n\). At widths
+twelve and fifteen we shall need a quantitative bound on the deficit.
+Wanless~\cite[proof of Theorem~1]{Wanless} expands the permanent
+along pairs of rows with overlapping neighborhoods and applies
+Br\'egman's inequality to the remaining minors. We expand along
+the four columns meeting a single row \(x\). Every perfect matching
+matches \(x\) to one of these columns. For each row left in the
+minor, its degree drops by exactly the number of neighbors it shares
+with \(x\). Thus the local pattern of overlaps determines all the
+factors in Br\'egman's bound for the minor. All terminating decimals
+in the proof denote exact rational numbers.
+
+\begin{lemma}\label{lem:star}
+If \(G\) is connected and four-regular of width \(n\ge6\), then
+\[
+                         |\match(G)|\le 0.81\,b^n .
+\]
+\end{lemma}
+\begin{proof}
+Fix a row \(x\) of the biadjacency matrix and label its neighboring
+columns by \(0,1,2,3\). For each row \(y\), let \(S_y\) be the subset
+of these four columns occupied by ones in row \(y\). Keep only the
+nonempty subsets. Besides \(S_x=\{0,1,2,3\}\), there are at most
+twelve of them, counted with multiplicity. Each column occurs exactly
+three more times.
+
+Match the four columns to four distinct incident rows by an assignment
+\(\sigma\). Delete these columns and their matched rows. If a remaining
+row lost \(j\) entries, its factor in~\eqref{eq:bregman}, divided by
+\(b\), is bounded by \(d_j\), where
+\[
+ (d_0,d_1,d_2,d_3,d_4)=(1,0.821,0.639,0.452,0).
+\]
+For \(j=1,2,3\) this follows by raising both sides to powers
+\(12,4,4\), respectively. A zero row precludes every extension.
+Summing over the assignments and using \(b^4=24\) gives
+\begin{equation}\label{eq:star}
+ \frac{|\match(G)|}{b^n}
+ \le \frac1{24}\sum_\sigma
+        \prod_{y\notin\operatorname{im}\sigma}d_{|S_y|}.
+\end{equation}
+Rows with the same subset are distinct choices for \(\sigma\).
+
+Here are details of the finite check in~\eqref{eq:star}. Encode a
+subset \(S\) by \(\sum_{j\in S}2^j\). Starting with four counters
+equal to three, append any nonempty subset of code at most the
+previous code, initially \(15\), using only positive counters.
+Decrease each selected counter by one and continue until all are
+zero. Every admissible multiset occurs exactly once, in decreasing
+order with ties allowed. To evaluate the sum, prepend the full
+subset for \(x\). For a list with head \(S\) and tail \(P\), let
+\(D(S::P,U)\) be the contribution when the columns in \(U\) are
+already matched. The recursion is
+\[
+ D(S::P,U)=d_{|S|}D(P,U)+\sum_{j\in S\setminus U}D(P,U\cup\{j\}).
+\]
+On the empty list the value is one for \(U=\{0,1,2,3\}\) and zero
+otherwise. The term for an unmatched row accounts for its factor
+in the minor. Each other term uses that row in one column.
+
+Of the \(862\) lists before prepending \(S_x\), the following six
+give \(D(S_x::P,\varnothing)/24>0.81\).
+\begin{align*}
+ & (15,15,15),\quad (14,13,11,7),\\
+ & (8,8,8,7,7,7),\quad (11,11,11,4,4,4),\\
+ & (13,13,13,2,2,2),\quad (14,14,14,1,1,1).
+\end{align*}
+The largest remaining value is \(3236969/4000000\).
+The supplement verifies the recursion with integer weights and
+checks it independently by generating the columns in sequence.
+
+Suppose now that every center on both sides gives an exception.
+The first list forces a \(K_{4,4}\) component. Each of the last
+four lists gives two columns with identical neighborhoods. Centering
+at one of those columns in the transpose gives an additional full
+subset, forcing the first list again. Thus only \((14,13,11,7)\)
+can occur. In particular, any two rows sharing a column have
+exactly three common neighbors. This makes the relation of sharing
+a column transitive, since two triples within a common four-set
+intersect. Connectivity implies that all rows meet \(x\).
+Counting incidences with its four neighboring columns gives
+\(4+3(n-1)\le16\), contrary to \(n\ge6\).
+\end{proof}
+
+\section{Reflection across a matching cut}\label{sec:cut}
+Fix \(M\in\match(G)\). Let \(S_1,\ldots,S_k\) be the vertex sets
+of the connected components of \(G-M\), with respective widths
+\(m_1,\ldots,m_k\). Each component is cubic, so \(m_i\ge3\).
+Every edge between two different sets belongs to \(M\). In each
+set use the induced graph \(A_i=G[S_i]\), restoring any edges of
+\(M\) internal to \(S_i\). Its vertices have degree three or four.
+
+The two pieces incident with a crossing edge must assign it the
+same color. Once we fix all crossing colors, we can color the
+pieces independently. Only two counts depend on the color of any
+one crossing edge. Applying Cauchy--Schwarz at each such edge leads
+to a sum of squares for each piece. This sum counts pairs of internal
+colorings with the same boundary colors. We realize these pairs as
+colorings of a single four-regular graph.
+
+Form \(D_i\) from \(A_i\) and a copy with the two sides interchanged.
+Join every vertex of degree three to its copy. These new edges
+supply each missing incidence exactly once. Thus \(D_i\) is simple,
+four-regular, bipartite and of width \(2m_i\). When \(G\) is connected
+and \(k>1\), every piece has a boundary edge, and each copy contains
+a connected spanning cubic graph. Hence every \(D_i\) is connected.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+  \foreach \s in {-1,1}{
+    \begin{scope}[xscale=\s]
+      \draw[enclosure,rounded corners=1.4mm] (6,-14) rectangle (43,14);
+      \foreach \y in {-9,0,9}{
+        \foreach \z in {-9,0,9}{
+          \draw[edge line] (11,\y) -- (38,\z);
+        }
+      }
+    \end{scope}
+  }
+  \foreach \y in {9,0,-9}{
+    \draw[picked] (-11,\y)--(11,\y);
+  }
+  \draw[picked,rounded corners=2mm] (-38,9) -- (-48,9) -- (-48,18)
+      -- (48,18) -- (48,9) -- (38,9);
+  \draw[picked,rounded corners=2mm] (-38,0) -- (-53,0) -- (-53,23)
+      -- (53,23) -- (53,0) -- (38,0);
+  \draw[picked,rounded corners=2mm] (-38,-9) -- (-48,-9) -- (-48,-19)
+      -- (48,-19) -- (48,-9) -- (38,-9);
+  \foreach \y in {-9,0,9}{
+    \foreach \x in {-38,11}{\node[solid vertex] at (\x,\y) {};}
+    \foreach \x in {-11,38}{\node[open vertex] at (\x,\y) {};}
+  }
+  \node[fill=white,inner xsep=1mm] at (-24.5,-14) {\(A_i\)};
+  \node[fill=white,inner xsep=1mm] at (24.5,-14) {\(A_i^{\mathsf T}\)};
+\end{tikzpicture}
+\caption{The double of a width-three piece. The six bold edges
+pair corresponding vertices. Solid and open vertices give the two
+parts of the double.}\label{fig:double}
+\end{figure}
+
+\begin{lemma}\label{lem:reflection}
+For either \(Z(G)=F_4(G)\) or \(Z(G)=|\match(G)|\),
+\begin{equation}\label{eq:cut}
+                       Z(G)^2\le\prod_{i=1}^k Z(D_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Label every crossing edge by its color, or by its membership bit in
+a perfect matching. For a prescribed labeling on the edges incident
+with \(S_i\), let \(f_i\) count the internal assignments that meet
+the vertex constraints. Each vertex must see each color once, or
+must be incident with exactly one chosen edge. A global labeling
+and compatible internal assignments determine an object uniquely.
+Thus \(Z(G)=\sum_z\prod_i f_i(z)\), where the sum ranges over all
+crossing labels. The matching \(M\) specifies the partition only.
+
+Each crossing label is an argument of exactly two factors. A piece
+with no crossing edges contributes a constant. Thus the estimate
+\(Z(G)\le\prod_i\|f_i\|_2\) is the case of Finner's generalized
+H\"older inequality~\cite{Finner} with all exponents equal to two
+and counting measure on the labels incident with each piece.
+To see this directly, sum over one label with all others fixed and
+apply Cauchy--Schwarz to the two factors containing it. Replace each
+by the square root of its sum of squares in that label. This introduces
+no new incidences, so iteration gives the estimate. Distinct edges
+between the same two pieces index separate variables.
+
+For any incident labeling, a pair of internal assignments with that
+labeling supplies the two copies of \(A_i\). The corresponding
+labels go on the new edges of \(D_i\). Conversely, restricting an
+assignment on \(D_i\) recovers the labels and both assignments.
+Hence \(\|f_i\|_2^2=Z(D_i)\).
+\end{proof}
+
+\subsection{Small pieces}\label{sec:small}
+Assume \(G\) is connected and \(k>1\). At width three, \(A_i=K_{3,3}\)
+as in Figure~\ref{fig:double}.
+At width four the missing edges in \(A_i\) form a matching of size
+\(j\), where \(1\le j\le4\). Independent permutations of the two
+parts put these missing edges on the first \(j\) diagonal positions.
+Table~\ref{tab:small} gives the required counts.
+
+\begin{table}[htbp]
+\centering
+\caption{Doubles of proper pieces of widths three and four.
+The last column also enters the alternative proof in the supplement.}
+\label{tab:small}
+\begin{tabular}{lrr}
+\toprule
+Piece \(A_i\)&\(F_4(D_i)\)&\(|\match(D_i)|\)\\
+\midrule
+\(K_{3,3}\)&4\,608&82\\
+\(K_{4,4}\) minus one edge&82\,944&360\\
+\(K_{4,4}\) minus two independent edges&49\,152&304\\
+\(K_{4,4}\) minus three independent edges&36\,096&272\\
+\(K_{4,4}\) minus four independent edges&44\,160&272\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an explicit calculation let \(A\) be the biadjacency matrix of
+\(A_i\). The matrix of \(D_i\) is
+\[
+ \begin{pmatrix}A&E\\ E'&A^{\mathsf T}\end{pmatrix},
+\]
+where \(E\) and \(E'\) are diagonal indicators of rows and columns
+of sum three, respectively. List the permutations supported by this
+matrix. For a list \(S\) of available permutations put \(L(0,S)=1\)
+and, for \(d>0\), use
+\[
+ L(d,S)=\sum_{\pi\in S}L\bigl(d-1,
+        \{\sigma\in S:\sigma(a)\ne\pi(a)\text{ for all }a\}\bigr).
+\]
+The entries of Table~\ref{tab:small} are \(L(4,S)\) and \(|S|\)
+for the initial list. Indeed, each choice deletes one matching
+from the available graph, and four disjoint matchings exhaust it.
+
+\begin{lemma}\label{lem:five}
+If \(m_i=5\), then \(F_4(D_i)\le 3\,096\,576\) and
+\(|\match(D_i)|\le1352\).
+\end{lemma}
+\begin{proof}
+The first assertion follows from Table~\ref{tab:initial} at width ten.
+For the second, the complement of the cubic component in \(K_{5,5}\)
+is the union of two disjoint perfect matchings. Make one the identity.
+The other is a derangement, hence up to conjugacy either
+\((12345)\) or \((123)(45)\). The induced graph \(A_i\) restores
+a matching of size at most four from these ten missing edges.
+Restoring five would leave no boundary.
+
+For each of these two permutations \(\pi\), start with
+\(A_{ab}=1\) exactly when \(b\notin\{a,\pi(a)\}\). Loop over all
+subsets of at most four of the ten zero positions, keeping those
+with distinct row and column indices. Change those entries to ones,
+form the displayed block matrix and count its supported permutations.
+Equivalently, expand its permanent along the first remaining row,
+starting with value one for the empty matrix. There are \(243\)
+choices across the two loops, giving \(234\) distinct labeled
+matrices and a largest permanent of \(1352\). This check allows
+every partial matching, including those that cannot extend to a
+perfect matching of the missing edges.
+\end{proof}
+
+\section{Improving a bound at all widths}\label{sec:rates}
+Write \(\mathcal P(x)\) for the assertion that every connected
+four-regular bipartite graph of width \(n\ge12\) satisfies
+\(F_4(G)\le x^n\). We first prove \(\mathcal P(4.58)\).
+A separate calculation at width twelve then permits a second series
+of improvements to \(\mathcal P(4.49)\).
+
+\subsection{Two bounds from one matching}
+Fix a connected four-regular graph \(G\) of width \(n\ge12\).
+Choose \(M\in\match(G)\) maximizing \(F_3(G-M)\), and let
+\(p=(m_1,\ldots,m_k)\) be the list of component widths of \(G-M\).
+Set
 \begin{equation}\label{eq:ivanov}
- I(m)=
- \begin{cases}2^m+8,&m\ \text{even},\\2^m+4,&m\ \text{odd}.\end{cases}
+ I(m)=2^m+6+2(-1)^m,\qquad J(p)=\prod_{i=1}^k I(m_i).
 \end{equation}
-For \(m\ge4\), since \(b>2\),
-\[
-  \frac{I(m)}{2^m}\le 1+\frac{8}{2^m}\le\frac32
-    =\left(\frac b2\right)^4\le\left(\frac b2\right)^m.
-\]
-Thus \(I(m)\le b^m\). Multiplying over components gives the stated bound.
-\end{proof}
-
-To see why we cannot drop the factor \(\rho^{k(G-M)}\) term by term,
-take two disjoint copies of \(K_{3,3}\) and add a perfect matching
-\(M_0\) joining the left side of each copy to the right side of the
-other, as in Figure~\ref{fig:deficit}. Then \(n=6\) and
-\[
-       F_3(G-M_0)=12^2=144>24\sqrt{24}=b^6.
-\]
-Yet \(M_0\) is the only first matching that leaves either of these
-copies as a component. To exploit this restriction, we locate the
-possible components in \(G\) before choosing the first matching.
-
-Fix a 4-regular bipartite graph \(G\). Let \(\blocks\) consist of the
-subgraphs \(B\cong K_{3,3}\) that occur as a component of \(G-M\) for
-some \(M\in\match(G)\). Call these the \emph{candidate blocks} and put
-\(q=|\blocks|\). Each vertex of \(B\) has a unique neighbor outside
-\(B\), its \emph{exterior neighbor}. Write \(\partial B\) for the six
-edges from \(B\) to its exterior.
-For a perfect matching \(M\), the block survives as a component precisely
-when \(\partial B\subseteq M\). In particular, for a candidate block the
-six exterior endpoints are distinct.
-
-\begin{lemma}\label{lem:disjoint}
-Distinct candidate blocks are vertex-disjoint.
-\end{lemma}
-\begin{proof}
-Suppose \(B,B'\) share a left vertex. Their two sets of three right
-vertices lie among its four neighbors, so they share at least two right
-vertices. A shared right vertex gives at least two shared left vertices
-by the same argument. The common neighborhood of these two left vertices
-is exactly the right side of \(B\), because their unique exterior
-neighbors are distinct. It contains the right side of \(B'\), so the two
-right sides agree. Exchanging the parts shows that the left sides agree
-as well. An initial intersection on the right is handled by interchanging
-the two parts.
-\end{proof}
-
-\Needspace{12\baselineskip}
-\section{Counting first matchings with surviving blocks}\label{sec:weighted}
-By~\eqref{eq:recursion} and Lemma~\ref{lem:cubic},
-\begin{equation}\label{eq:weighted}
-   F_4(G)\le b^n W,\qquad
-   W=\sum_{M\in\match(G)}\rho^{\,k(G-M)} .
+By Ivanov~\cite[Theorem~3.1(4)]{Ivanov}, a connected simple cubic
+graph on \(2m\) vertices has at most \(I(m)\) proper three-edge-colorings
+for \(m\ge4\). At width three our component is \(K_{3,3}\).
+Each of its six perfect matchings leaves a six-cycle, giving
+\(12=I(3)\) colorings. By multiplicativity, \eqref{eq:recursion}
+and~\eqref{eq:ivanov},
+\begin{equation}\label{eq:first}
+ F_4(G)\le|\match(G)|J(p)\le0.82\,b^n J(p).
 \end{equation}
-It remains to show \(W\le b^n\). Equivalently, we need
-\[
-  \sum_{M\in\match(G)}\bigl(\rho^{k(G-M)}-1\bigr)
-       \le b^n-|\match(G)|.
-\]
-The left side records the extra weight of matchings that leave
-at least one block. The right side measures how far the number of
-first matchings falls below the Br\'egman bound.
+Here we have rounded the constant in Lemma~\ref{lem:star} upwards.
+Also, \(b^m I(m)\le6^m\) for \(m\ge3\), by checking \(m=3,4\)
+and using \(I(m+2)\le4I(m)\) and \(4b^2<36\). This proves
+\(\mathcal P(6)\).
 
-A candidate block affects both sides. Its presence alone allows
-us to improve the bound on the number of matchings, with a separate
-factor for each of a collection of well-separated blocks
-(Lemma~\ref{lem:local}). For the block to contribute extra weight,
-the matching must also contain all six of its boundary edges.
-To combine the estimates, we fix the boundary edges of the blocks
-required to survive, delete the endpoints of these edges, and apply
-the first estimate to other blocks whose neighborhoods remain intact
-(Lemma~\ref{lem:forced}).
+Given \(\mathcal P(x)\), put
+\begin{equation}\label{eq:caps}
+ B_x(m)=
+ \begin{cases}
+ 4608 & m=3,\\
+ 82944 & m=4,\\
+ 3096576 & m=5,\\
+ x^{2m} & m\ge6.
+ \end{cases}
+\end{equation}
+In the second series of improvements only, replace \(B_x(6)\)
+by \(62\,000\,000\), once that bound has been justified. For
+\(k>1\) the doubles are connected, and each one with \(m_i\ge6\)
+has width at least twelve. Lemmas~\ref{lem:reflection} and
+\ref{lem:five} and Table~\ref{tab:small} give
+\begin{equation}\label{eq:second}
+                      F_4(G)^2\le\prod_{i=1}^k B_x(m_i).
+\end{equation}
+For \(k=1\), we have \(m_1=n\ge12\), and~\eqref{eq:second} is
+just \(\mathcal P(x)\) squared. Thus both bounds hold for the same
+partition, including the one-part case.
 
-\subsection{A local bound for one matching}
-For a block \(B\) in a graph \(H\), write \(U_H(B)\) for its vertices
-together with all their exterior neighbors. In a candidate block of
-\(G\) this set has twelve vertices.
+Consider a part of width three. It contributes \(12b^3\) to
+\(b^nJ(p)\) in~\eqref{eq:first} and only \(\sqrt{4608}\) to the
+square root of the product in~\eqref{eq:second}. For a large part
+of width \(m\), reflection gives \(x^m\), and any improvement must
+come from the factor \(b^mI(m)\) in~\eqref{eq:first}.
 
-\Needspace*{6\baselineskip}
-\begin{lemma}\label{lem:local}
-Let \(H\) be bipartite with \(N\) vertices in each part and maximum
-degree at most four. Suppose \(H\) contains copies
-\(B_1,\ldots,B_t\) of \(K_{3,3}\). In each block the six vertices have
-one exterior neighbor apiece and these neighbors are distinct. Suppose
-every vertex in \(U_H(B_i)\) has degree four in \(H\), the sets \(U_H(B_i)\)
-are pairwise disjoint, and no edge joins two of them. Then
-\[
-        |\match(H)|\le b^N\gamma^t,\qquad \gamma=4/5 .
-\]
+Each product bounds \(F_4(G)\) as a whole, so we cannot take the
+smaller factor separately for each part. We take a weighted geometric
+mean, giving weight \(1/4\) to~\eqref{eq:first} and \(3/4\) to the
+square root of~\eqref{eq:second}. These weights keep the contribution
+of each small part below \(4.49^m\) and allow the cubic estimate to
+improve the rate on the remaining parts.
+
+\begin{lemma}\label{lem:improve}
+In the first series set \(s=4.52\). In the second series assume
+the connected width-twelve bound \(62\,000\,000\) and set \(s=4.45\).
+If \(\mathcal P(x)\) holds, \(x\ge0\), \(y\ge4.49\), and
+\(s x^3\le y^4\), then \(\mathcal P(y)\) holds.
 \end{lemma}
 \begin{proof}
-Consider one block \(B\). For a perfect matching \(M\) of \(H\), let
-\(s\) be the number of left vertices of \(B\) matched to the exterior.
-Exactly \(s\) right vertices must also be matched to the exterior.
-Choosing these two sets forces their \(2s\) exterior matching edges.
-The remaining \(3-s\) vertices of each part of the block can be paired
-in \((3-s)!\) ways. This gives \(\binom{3}{s}^2(3-s)!\) choices.
-Deleting the endpoints of the fixed edges removes the three block
-vertices and \(s\) exterior vertices from each part.
-
-If we use only the number of vertices left in each part,
-\eqref{eq:bregman} gives at most \(b^{N-3-s}\) extensions for each
-choice. Relative to \(b^N\), summing over the choices gives a factor
+The fourth power of~\eqref{eq:first} with the constant enlarged
+to one, multiplied by the sixth power of~\eqref{eq:second}, yields
 \[
-  \sum_{s=0}^3\binom{3}{s}^2(3-s)!\,b^{-3-s}
-   =\frac{6}{b^3}+\frac{18}{b^4}+\frac{9}{b^5}+\frac{1}{b^6}>1.
+ F_4(G)^{16}\le \prod_{m\in p}
+       \bigl(24^m I(m)^4 B_x(m)^6\bigr),
 \]
-The first two terms alone sum to \((b+3)/4\). To obtain a factor
-below one we also use the edges lost by vertices that remain.
-
-When a left vertex drops from degree four to degree three, its factor
-in~\eqref{eq:bregman} drops from \(b\) to \(a=6^{1/3}\). The ratio
-\(x=a/b<1\) also works for each further unit of degree lost. Indeed,
-for \(1\le d\le4\),
+where products over \(p\) retain multiplicities. For \(m=3,4,5\),
+substitution in~\eqref{eq:caps} gives
+\begin{equation}\label{eq:cell}
+                 24^m I(m)^4 B_x(m)^6\le 4.49^{16m}.
+\end{equation}
+Inequality~\eqref{eq:cell} also holds for \(m=6\) with the second-series value
+\(B_x(6)=62\,000\,000\). For all other terms we use
 \[
-                       (d!)^{1/d}\le b\,x^{4-d}.
+                   24^m I(m)^4\le s^{4m}.
 \]
-For \(d=3,4\) there is equality. For \(d=1,2\) the inequalities are
-\(1\le6/\sqrt{24}\) and \(\sqrt{2}\le6^{2/3}/24^{1/4}\), respectively.
-It follows from~\eqref{eq:bregman} that a residual graph with \(h\)
-vertices in each part and total left degree deficit
-\(D=\sum_v(4-\deg v)\) has at most \(b^h x^D\) perfect matchings.
-A zero row gives no matchings, and the empty residual graph contributes
-one.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[paper diagram]
-  \foreach \cx/\s in {-49/3,0/1}{
-    \begin{scope}[xshift=\cx mm]
-      \draw[enclosure,rounded corners=1.7mm] (-12,-11.35) rectangle (12,11.35);
-      \node[fill=white,inner xsep=1.25mm] at (0,11.35) {$B$};
-      \foreach \i in {-8,0,8}{
-        \foreach \j in {-8,0,8}{
-          \ifnum\i=\j\relax\else
-            \draw[edge line] (-7.6,\i) -- (7.6,\j);
-          \fi
-        }
-      }
-      \foreach \i [count=\k] in {8,0,-8}{
-        \draw[edge line,preaction={draw=white,line width=1.65pt}]
-          (-7.6,\i) -- (7.6,\i);
-        \draw[edge line] (-19,\i) -- (-7.6,\i) (7.6,\i) -- (19,\i);
-        \ifnum\k>\s\relax
-          \draw[picked] (-7.6,\i) -- (7.6,\i);
-          \node[font=\footnotesize] at (9,\i+2.5) {$v_{\k}$};
-          \node[font=\footnotesize] at (19,\i+2.5) {$u_{\k}$};
-        \else
-          \draw[picked] (-19,\i) -- (-7.6,\i) (7.6,\i) -- (19,\i);
-        \fi
-        \foreach \side in {-1,1}{
-          \node[solid vertex] at ({7.6*\side},\i) {};
-          \node[open vertex] at ({19*\side},\i) {};
-        }
-      }
-      \ifnum\s=1\relax
-        \node[font=\footnotesize] at (-19,10.65) {$z$};
-        \node[lab] at (0,-16.6) {(b)\enspace $s=1,\quad |M\cap\partial B|=2$};
-      \else
-        \node[lab] at (0,-16.6) {(a)\enspace $s=3,\quad \partial B\subseteq M$};
-      \fi
-    \end{scope}
-  }
-  % Only incidences lost at surviving left vertices are drawn here.
-  \begin{scope}[xshift=49mm]
-    \node[font=\footnotesize] at (-10,11) {Deleted};
-    \node[font=\footnotesize] at ( 10,11) {Retained};
-    \foreach \y/\i in {6.4/2,-6.4/3}{
-      \draw[black,dash pattern=on 2.5pt off 1.7pt,line width=.6pt]
-        (-10,\y) -- (10,\y) -- (-10,0);
-      \node[open vertex] at (10,\y) {};
-      \node[anchor=west] at (12.2,\y) {$u_{\i}$};
-      \node[anchor=east] at (-12.2,\y) {$v_{\i}$};
-    }
-    \node[anchor=east] at (-12.2,0) {$z$};
-    \foreach \y in {-6.4,0,6.4}{
-      \begin{scope}[shift={(-10,\y)}]
-        \fill[white] (0,0) circle[radius=1.15mm];
-        \draw[black,line width=.85pt,line cap=round]
-          (-.72,-.72) -- (.72,.72) (-.72,.72) -- (.72,-.72);
-      \end{scope}
-    }
-    \node[lab] at (0,-16.6) {(c)\enspace $D=2+2=4$};
-  \end{scope}
-\end{tikzpicture}
-\caption{Here \(H\) consists of two copies of \(K_{3,3}\) joined by a perfect
-matching. Panels (a) and (b) show only the edges incident with \(B\).
-Bold edges belong to \(M\). When their endpoints in (b) are deleted,
-each surviving left vertex loses two edges, as shown in (c).}
-\label{fig:deficit}
-\end{figure}
-
-Among the deleted right block vertices, \(3-s\) have an unused edge to
-a surviving left exterior neighbor. Each of the \(s\) deleted right
-exterior vertices has three neighbors outside the block. At most \(s\)
-of these are among the deleted left exterior vertices. Thus the removed
-edges incident with surviving left vertices contribute at least
-\((3-s)+s(3-s)=(3-s)(1+s)\) to the deficit. In Figure~\ref{fig:deficit}(c),
-the first term counts the two edges at \(v_2,v_3\) and the second counts
-the two at \(z\). The separation hypotheses ensure that deletions for
-another block leave these edges' surviving endpoints in place.
-Edges counted for different blocks remain distinct
-even if they have a common surviving endpoint. Fix the choices in all
-\(t\) blocks, and let \(s_i\) be the number of left vertices of \(B_i\)
-matched to the exterior. Then
-\[
- h=N-\sum_{i=1}^t(3+s_i),\qquad
- D\ge\sum_{i=1}^t(3-s_i)(1+s_i).
-\]
-Since \(0<x<1\), the number of extensions of these fixed choices is at most
-\[
- b^h x^D\le b^N\prod_{i=1}^t
-       \bigl(b^{-3-s_i}x^{(3-s_i)(1+s_i)}\bigr).
-\]
-Including the number of local choices for each value of \(s\), put
-\[
- w(s)=\binom{3}{s}^2(3-s)!\,b^{-3-s}x^{(3-s)(1+s)},
- \qquad \gamma_0=\sum_{s=0}^3 w(s).
-\]
-Each perfect matching determines a unique choice in every block.
-Summing the extension bounds over all choices gives
-\begin{align*}
- |\match(H)|
- &\le b^N\sum_{s_1,\ldots,s_t=0}^3\prod_{i=1}^t w(s_i)\\
- &=b^N\prod_{i=1}^t\left(\sum_{s_i=0}^3 w(s_i)\right)
-   =b^N\gamma_0^t.
-\end{align*}
-Expanding the four terms and using \(x=a/b\) and \(a^3=6\), we obtain
-\begin{align*}
- \gamma_0
- &=\frac{6x^3}{b^3}+\frac{18x^4}{b^4}+\frac{9x^3}{b^5}+\frac{1}{b^6}\\
- &=\frac{37}{b^6}+\frac{18a^4+54}{b^8}
-   <\frac{37}{115}+\frac{7}{16}<\frac45 .
-\end{align*}
-Here \(b^6=24\sqrt{24}>115\), \(b^8=576\), and
-\(a^4=6\sqrt[3]{6}<11\). Thus \(|\match(H)|\le b^N(4/5)^t\).
+Indeed, for \(m=7,8\) the latter inequality holds with \(s=4.45\).
+The step from \(m\) to \(m+2\) follows from \(I(m+2)\le4 I(m)\)
+and \(24^2\cdot4^4<4.45^8\). At \(m=6\) it holds with \(s=4.52\).
+Thus each remaining factor is at most
+\(s^{4m}x^{12m}=(sx^3)^{4m}\le y^{16m}\). As the widths sum to
+\(n\), the product is at most \(y^{16n}\).
 \end{proof}
 
-\subsection{Forcing a set of blocks}
-Suppose a matching leaves \(k\) surviving blocks. In the expansion
-of \(\rho^k=(1+(\rho-1))^k\), choosing the second term from a set
-\(S\) of these blocks contributes \((\rho-1)^{|S|}\). Write \(P(S)\)
-for the number of matchings in which every block of \(S\) survives,
-allowing other blocks to survive as well. Grouping the contributions
-by \(S\) gives
-\[
-          W=\sum_{S\subseteq\blocks}(\rho-1)^{|S|}P(S).
-\]
-The empty set contributes \(|\match(G)|\). The nonempty sets account
-for the extra weight in~\eqref{eq:weighted}.
+\subsection{The two exceptional widths}
+For \(x>s\), the quantity \((sx^3)^{1/4}\) lies strictly between
+\(s\) and \(x\). Thus Lemma~\ref{lem:improve} allows us to decrease
+the rate towards \(s\), subject to \(y\ge4.49\). In the first series
+we take \(s=4.52\) to cover width six, where \(b^6I(6)>4.49^6\).
+Even \(4.52\) would be too large for the comparison at width nineteen,
+since \(4.49^{19}<T(19)<4.52^{19}\).
 
-To estimate \(P(S)\), we fix the boundary edges of the blocks in \(S\).
-When these edges form a matching, we can delete their endpoints.
-We then seek other blocks to which Lemma~\ref{lem:local} still
-applies. Every vertex in their closed neighborhoods must retain
-degree four, and the neighborhoods must be disjoint with no edges
-between them. It suffices to select blocks at distance at least
-four from \(S\) and from one another
-(Figure~\ref{fig:distance}). Here distance is the minimum distance
-between vertices of the two blocks, with distance infinity across
-components.
+The double of a piece of width six has width twelve. A separate
+bound at width twelve will let us include six among the small widths
+in~\eqref{eq:cell} and use \(s=4.45\) for all \(m\ge7\).
+We stop the first series at \(4.58\), which suffices for this
+width-twelve estimate.
 
-At most \(6(1+3+3^2)=78\) other candidates lie within distance three of
-a block. A shortest path out of the block has at most six choices for
-the first edge and at most three per subsequent step. Each endpoint
-lies in at most one candidate by Lemma~\ref{lem:disjoint}.
+\begin{table}[htbp]
+\centering
+\caption{Successive rates for Lemma~\ref{lem:improve}. Each rate
+after the first in a row is \(y\) for the preceding value \(x\).
+The two lines for \(s=4.52\) form a single sequence.}
+\label{tab:rates}
+\begin{tabular}{cl}
+\toprule
+\(s\)&Rates\\
+\midrule
+4.52 & \(6,\ 5.590,\ 5.301,\ 5.094,\ 4.945,\ 4.836,\ 4.755,\)\\
+     & \(\phantom{6,\ }4.696,\ 4.652,\ 4.619,\ 4.595,\ 4.580\)\\
+4.45 & \(4.580,\ 4.548,\ 4.524,\ 4.506,\ 4.492,\ 4.490\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
-\begin{lemma}\label{lem:forced}
-If no edge joins two distinct blocks of \(S\), then
-\[
-                 P(S)\le b^{\,n-6|S|}\gamma^{\,q/79-|S|}.
-\]
+Each consecutive pair in the first series of Table~\ref{tab:rates}
+satisfies \(4.52x^3\le y^4\), as one checks with integers after
+multiplication by \(1000^4\). Starting with \(\mathcal P(6)\),
+Lemma~\ref{lem:improve} gives \(\mathcal P(4.58)\).
+This is an induction on the number of improvements. At every step
+the preceding bound holds at \emph{all} connected widths at least
+twelve, including the larger doubles.
+
+\begin{lemma}\label{lem:twelve}
+A connected four-regular bipartite graph of width twelve has fewer
+than \(62\,000\,000\) proper four-edge-colorings.
 \end{lemma}
 \begin{proof}
-The \(6|S|\) forced edges are distinct. If two meet, then \(P(S)=0\).
-Otherwise delete all their endpoints, leaving a graph with
-\(n-6|S|\) vertices in each part. Its perfect matchings are in bijection
-with those counted by \(P(S)\).
-
-\Needspace{5\baselineskip}
-Discard from the original candidate set every block within distance
-three of a member of \(S\), including \(S\) itself. This discards at
-most \(79|S|\) blocks. Repeatedly select a remaining block and discard it
-and all remaining blocks within distance three. Each step discards at most
-79 blocks, so the number \(t\) selected is at least \(q/79-|S|\).
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[paper diagram]
-  \foreach \cx/\dist/\p/\q/\r/\letter in
-    {-49/2/14/0/11.5/a,0/3/17/6.2/9.45/b,49/4/19.6/9.8/8.65/c}{
-    \begin{scope}[xshift=\cx mm]
-      \pgfmathsetmacro{\midpt}{(\p+\q)/2}
-      \foreach \side in {-1,1}{
-        \draw[enclosure] ({\side*\midpt},0)
-          ellipse[x radius=\r mm,y radius=6.35mm];
-      }
-      \node[lab] at (-\midpt,9.6) {$U_G(B)$};
-      \node[lab] at ( \midpt,9.6) {$U_G(B')$};
-      \draw[edge line] (-\p,1.7) -- (\p,1.7);
-      \ifnum\dist=3\relax
-        \draw[picked] (-\q,1.7) -- (\q,1.7);
-      \fi
-      \node[solid vertex] at (-\p,1.7) {};
-      \node[solid vertex] at ( \p,1.7) {};
-      \node[lab] at (-\p,-2.1) {$b$};
-      \node[lab] at ( \p,-2.1) {$b'$};
-      \node[open vertex] at (-\q,1.7) {};
-      \node[lab] at (-\q,-2.1) {$u$};
-      \ifnum\dist>2\relax
-        \node[open vertex] at (\q,1.7) {};
-        \node[lab] at (\q,-2.1) {$v$};
-      \fi
-      \ifnum\dist=4\relax
-        \node[open vertex] at (0,1.7) {};
-        \node[lab] at (0,-2.1) {$w$};
-      \fi
-      \node[lab] at (0,-11.5) {(\letter)\enspace $d(B,B')=\dist$};
-    \end{scope}
-  }
-\end{tikzpicture}
-\caption{A shortest path from \(b\in B\) to \(b'\in B'\). The closed
-neighborhoods share \(u\) in (a) and are joined by \(uv\) in (b).
-At distance four they are disjoint and no edge joins them.}
-\label{fig:distance}
-\end{figure}
-
-The selected blocks are pairwise at distance at least four and are also
-at distance at least four from \(S\). Every deleted vertex lies within
-distance one of \(S\). If a vertex of \(U_G(B)\) were deleted or lost a
-neighbor, a path from \(B\) to \(S\) of length at most three would
-result. Thus all vertices of \(U_G(B)\) retain degree four. If the closed
-neighborhoods of two selected blocks intersected or were joined by an
-edge, the blocks would be at distance at most three
-(Figure~\ref{fig:distance}). Lemma~\ref{lem:local} gives
-\(P(S)\le b^{n-6|S|}\gamma^t\), as required since \(0<\gamma<1\).
+Use the first-series caps with \(x=4.58\). For each \(m\ge3\),
+\(B_x(m)\le x^{2m}\). If \(p\) contains a three or a four,
+separate that term in~\eqref{eq:second} to obtain
+\[
+ F_4(G)\le\max\{\sqrt{4608}\,x^9,\,288x^8\}<62\,000\,000.
+\]
+Otherwise \(p\) is \((12)\), \((5,7)\), or \((6,6)\), with
+\(J(p)\) equal to \(4104\), \(4752\), or \(5184\), respectively.
+For \((6,6)\), using Br\'egman's bound to count first matchings
+would give
+\(24^3\cdot5184=71\,663\,616\). With the saving from
+Lemma~\ref{lem:star}, \eqref{eq:first} gives
+\(F_4(G)\le0.82\cdot24^3\cdot5184<62\,000\,000\).
 \end{proof}
 
-Taking \(S=\varnothing\) in Lemma~\ref{lem:forced} gives
-\(|\match(G)|\le b^n\gamma^{q/79}\). Each selection discards at most
-79 candidates, including the selected block itself. For every \(S\)
-satisfying the hypothesis of the lemma, we can write the bound as
-\[
-      P(S)\le b^n\gamma^{q/79}
-                 \left(\frac{1}{\gamma b^6}\right)^{|S|}.
-\]
-When the forced edges form a matching, deleting their endpoints
-removes six vertices from each part for every block in \(S\), giving
-the factor \(b^{-6|S|}\). Excluding nearby candidates lowers the
-guaranteed number of separated blocks from \(q/79\) to \(q/79-|S|\),
-which accounts for \(\gamma^{-|S|}\).
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Lemma~\ref{lem:twelve} justifies the new value of \(B_x(6)\).
+Starting at \(4.58\), use the last row of Table~\ref{tab:rates}.
+Every consecutive pair satisfies \(4.45x^3\le y^4\).
+Five applications of Lemma~\ref{lem:improve} give \(\mathcal P(4.49)\).
+\end{proof}
 
-\subsection{Proof of the extremal bound}
+Width fifteen enters when we compare the connected bound with
+the proposed maximum. Here \(4.49^{15}>T(15)\), so we return to
+the partition of \(G-M\).
+
+\begin{lemma}\label{lem:fifteen}
+At width fifteen a connected four-regular graph satisfies \(F_4(G)<T(15)\).
+\end{lemma}
+\begin{proof}
+Put \(x=4.49\) and use the original caps~\eqref{eq:caps}, justified
+by Theorem~\ref{thm:rate}. Again \(B_x(m)\le x^{2m}\) for all
+\(m\ge3\). If \(p\) contains a three or a four, then
+\[
+ F_4(G)\le\max\{\sqrt{4608}\,x^{12},\,288x^{11}\}
+       <4\,586\,471\,424=T(15).
+\]
+If every part has size at least five and \(p\ne(5,5,5)\), the list
+is \((15)\), \((5,10)\), \((6,9)\), or \((7,8)\).
+The respective values of \(J(p)\) are \(32772\), \(37152\),
+\(37152\), and \(34848\). Consequently
+\[
+             F_4(G)\le 0.82\,b^{15}\cdot37152<T(15).
+\]
+For \(p=(5,5,5)\), the bounds \(0.82\,b^{15}\cdot36^3\) and
+\((3\,096\,576)^{3/2}\) both exceed \(T(15)\). We retain the bound
+\(36^3\) for the last three colors and apply~\eqref{eq:cut} to
+the number of first matchings for the same partition. By
+Lemma~\ref{lem:five}, \(|\match(G)|^2\le1352^3\).
+Using the first inequality of~\eqref{eq:first} gives
+\[
+ F_4(G)^2\le 1352^3\,(36^3)^2<T(15)^2.\qedhere
+\]
+\end{proof}
+
+\newpage
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The expansion of \(W\) includes sets \(S\) to which
-Lemma~\ref{lem:forced} does not apply. An edge joining two blocks
-belongs to both boundaries. In the example of Section~\ref{sec:cubic},
-the two blocks even have the same six boundary edges, so requiring
-both to survive forces only six edges in total.
+At connected widths four through eleven the claim follows from
+Section~\ref{sec:graph}. At widths \(12\) through \(19\) other than
+\(15\), direct substitution gives \(4.49^n<T(n)\).
+The four comparisons at widths sixteen through nineteen propagate
+by \(4.49^4<576\) and \(T(n+4)=576T(n)\).
+Theorem~\ref{thm:rate} and Lemma~\ref{lem:fifteen} thus give
+strict inequality for every connected graph of width at least twelve.
 
-Form the auxiliary graph on \(\blocks\) in which two blocks are
-adjacent if an edge of \(G\) joins them. Each block has six boundary
-edges, and the blocks are vertex-disjoint by Lemma~\ref{lem:disjoint}.
-Hence the maximum degree is at most six. A greedy coloring partitions
-\(\blocks\) into seven independent sets \(\blocks_1,\ldots,\blocks_7\),
-allowing empty sets. Now every subset of a single color class
-satisfies the hypothesis of Lemma~\ref{lem:forced}.
-
-\Needspace{12\baselineskip}
-Let \(k_j(M)\) count the surviving blocks of \(\blocks_j\). The weight
-of \(M\) factors as \(\prod_{j=1}^7\rho^{k_j(M)}\). All seven factors
-refer to the same matching. H\"older's inequality allows us to bound
-the sum of their product using one sum for each color class, without
-assuming that the survival events are independent. With all seven
-exponents equal to seven, we need the same subset expansion as before,
-now restricted to \(\blocks_j\) and with \(\rho^7\) in place of \(\rho\).
-
-\Needspace{15\baselineskip}
-For a fixed \(M\), write \(\rho^{7k_j(M)}\) as the product, over
-\(B\in\blocks_j\), of \(1+(\rho^7-1)\mathbf{1}_{\{\partial B\subseteq M\}}\).
-On expansion, a term indexed by \(S\) contributes for exactly the
-\(P(S)\) matchings that contain every forced edge. Hence
-\begin{align}
- \sum_{M\in\match(G)}\rho^{7k_j(M)}
-    &=\sum_{S\subseteq\blocks_j}(\rho^7-1)^{|S|}P(S) \notag\\
-    &\le b^n\gamma^{q/79}(1+u)^{|\blocks_j|},
-      \qquad u=\frac{\rho^7-1}{\gamma b^6} . \label{eq:class}
-\end{align}
-Indeed, Lemma~\ref{lem:forced} bounds the term for \(S\) by
-\(b^n\gamma^{q/79}u^{|S|}\). Summing \(u^{|S|}\) over all subsets
-of \(\blocks_j\) gives \((1+u)^{|\blocks_j|}\). Applying H\"older's
-inequality with exponents \(7,\ldots,7\), then using~\eqref{eq:class}
-and \(\sum_{j=1}^7|\blocks_j|=q\), gives
-\begin{equation}\label{eq:holder}
- \begin{aligned}
- W &=\sum_{M\in\match(G)}\prod_{j=1}^7\rho^{k_j(M)}\\
-   &\le\prod_{j=1}^7
-       \left(\sum_{M\in\match(G)}\rho^{7k_j(M)}\right)^{1/7}\\
-   &\le\prod_{j=1}^7
-       \left[b^n\gamma^{q/79}(1+u)^{|\blocks_j|}\right]^{1/7}\\
-   &=b^n\gamma^{q/79}(1+u)^{q/7}
-     =b^n\left[\gamma^{1/79}(1+u)^{1/7}\right]^q .
- \end{aligned}
-\end{equation}
-
-In~\eqref{eq:holder}, the factor \(\gamma^{1/79}\) per candidate
-comes from the bound on the number of first matchings. The factor
-\((1+u)^{1/7}\) accounts for the extra weight of surviving blocks.
-Their product is strictly less than one. Since
-\(\rho^7<\rho^8=9/4\) and \(b^6>100\),
-\[
- u=\frac{\rho^7-1}{\gamma b^6}
-   <\frac{9/4-1}{(4/5)\cdot100}=\frac1{64}.
-\]
-Applying \(\log(1+v)\le v\) at \(v=-1/5\) and \(v=u\) gives
-\begin{align*}
- \frac{\log\gamma}{79}+\frac{\log(1+u)}7
-   &=\frac{\log(1-1/5)}{79}+\frac{\log(1+u)}7\\
-   &\le -\frac{1}{5\cdot79}+\frac u7
-    <-\frac1{395}+\frac1{448}<0 .
-\end{align*}
-If \(q>0\), equations~\eqref{eq:weighted} and~\eqref{eq:holder} give
-\(F_4(G)<b^{2n}\). If \(q=0\), all weights are one and
-\(W=|\match(G)|\le b^n\). Equality \(F_4(G)=b^{2n}\) then requires
-equality in~\eqref{eq:bregman}, so \(G\) is a disjoint union of copies
-of \(K_{4,4}\). Conversely such a union gives
-\(F_4(G)=576^{n/4}=b^{2n}\) by~\eqref{eq:four} and multiplicativity.
-When \(4\mid n\), the union of \(n/4\) such components has the required
-part sizes.
+Each component has equal part sizes by degree counting and width at
+least four by simplicity. Multiplicativity and Lemma~\ref{lem:join}
+give the upper bound \(T(n)\). Equality requires equality for every
+component. Hence each width lies in \(\{4,5,6,7\}\), and at most
+one can differ from four, since two such components could be combined
+first in Lemma~\ref{lem:join} to give strict inequality.
+The total width now fixes the component sizes. Each small maximizing
+graph is unique up to isomorphism, so the only possible graph is
+\((q-1)K_{4,4}\sqcup H_{4+r}\). Its count is \(T(n)\) by
+Table~\ref{tab:initial} and multiplicativity.
 \end{proof}
 
-\Needspace{14\baselineskip}
 \section{Completing the last four rows}\label{sec:consequences}
 \begin{corollary}\label{cor:completion}
-Let \(P\) be an \((n-4)\times n\) Latin rectangle, where \(n\ge4\).
-Then \(C(P)\le576^{n/4}\). Equality holds if and only if the columns
-can be partitioned into groups of four such that the columns in each
-group lack the same four symbols and distinct groups lack disjoint
-sets of symbols. In particular, if \(4\mid n\), then
-\(\max_P C(P)=576^{n/4}\).
+Let \(n=4q+r\ge4\), where \(0\le r<4\). Among all
+\((n-4)\times n\) Latin rectangles on \(n\) symbols,
+\[
+                    \max_P C(P)=576^{q-1}c_r .
+\]
+Equality holds precisely when
+\(G_P\cong(q-1)K_{4,4}\sqcup H_{4+r}\).
 \end{corollary}
 \begin{proof}
-By~\eqref{eq:recursion} and Theorem~\ref{thm:main},
-\(C(P)=F_4(G_P)\le576^{n/4}\), with equality precisely when
-\(G_P\) is a disjoint union of copies of \(K_{4,4}\). Each component
-then gives one group of columns and its four missing symbols.
-Conversely, the stated partition gives exactly these components.
-For \(4\mid n\), Section~\ref{sec:graph} realizes \((n/4)K_{4,4}\)
-as a residual graph.
+By~\eqref{eq:recursion}, \(C(P)=F_4(G_P)\), and every four-regular
+bipartite graph of width \(n\) occurs as such a residual graph by
+Hall's theorem, as shown in Section~\ref{sec:graph}.
+Apply Theorem~\ref{thm:main}.
 \end{proof}
 
-For a \(k\times n\) Latin rectangle \(P\) with \(0\le k\le n-4\),
-apply Br\'egman's inequality~\eqref{eq:bregman} at each residual
-degree \(d\ge5\) and Corollary~\ref{cor:completion} for the last
-four rows. This gives
+The uniqueness assertion concerns the missing incidences.
+Different ordered decompositions of the complementary graph can
+supply different initial rectangles. For example, at width fifteen
+one takes two groups of four columns with common missing sets of
+four symbols each. On the seven remaining columns and symbols
+the missing incidences form \(H_7\). The three symbol sets are
+disjoint. This gives \(576^2\cdot13824\) completions.
+
+For a \(k\times n\) Latin rectangle with \(0\le k\le n-4\), use
+\eqref{eq:bregman} for each degree \(d\ge5\) and the corollary
+for the last four rows. Thus
 \[
- C(P)\le 576^{n/4}\prod_{d=5}^{n-k}(d!)^{n/d}.
+ C(P)\le T(n)\prod_{d=5}^{n-k}(d!)^{n/d}.
 \]
-For \(k=0\) this bounds the number of labeled Latin squares of order
-\(n\). For \(k=n-4\) the product is empty.
-DeSalvo~\cite{DeSalvo} records the row-by-row bound
-\(\prod_{d=1}^{n-k}(d!)^{n/d}\) in Lemma~5.1(2), equation~(3) of the
-preprint. Dividing this product by our bound before rounding gives
+When \(k=0\) this bounds the number of labeled Latin squares.
+The product is empty when \(k=n-4\).
+DeSalvo~\cite{DeSalvo} records the row-by-row bound in
+Lemma~5.1(2), equation~(3) of the preprint. The ratio of that bound
+to the present one, before rounding, is
 \[
- \frac{24^{n/4}6^{n/3}2^{n/2}}{576^{n/4}}=6^{n/12}.
+ \frac{24^{n/4}6^{n/3}2^{n/2}}{T(n)}
+       =6^{n/12}\frac{576^{n/4}}{T(n)}.
 \]
+The second factor equals one for \(4\mid n\) and exceeds one
+otherwise by~\eqref{eq:target}.
 
 For \(n=4m\), index the columns and symbols by \(\Z_m\times\Z_4\)
 and the rows by the pairs \((\delta,s)\) in this group with
@@ -772,8 +872,6 @@ Latin rectangles, Corollary~\ref{cor:completion} gives
 \]
 The last four factors in the row-by-row bound are integers, and
 \(13\,824\cdot1\,296\cdot64\cdot1=6\cdot191\,102\,976\).
-Appendix~\ref{app:twelve} gives a shorter proof for this order
-using only the results of Sections~\ref{sec:graph} and~\ref{sec:cubic}.
 
 \begin{figure}[htbp]
 \centering
@@ -823,74 +921,52 @@ symbols in the group below it, so \(G_P\cong 3K_{4,4}\).}
 \label{fig:twelve}
 \end{figure}
 
-\Needspace{18\baselineskip}
-\appendix
-\section{A direct proof for \texorpdfstring{\(n=12\)}{n=12}}\label{app:twelve}
-Let \(G\) be 4-regular with twelve vertices in each part, and put
-\(T=24^3=13\,824\). The graph has at most \(T\) perfect matchings by
-\eqref{eq:bregman}. For each \(M\in\match(G)\), the part sizes of the
-components of \(G-M\) form a partition of twelve into parts of size at
-least three. Multiplying the values of \(I(m)\) in~\eqref{eq:ivanov}
-over each partition gives Table~\ref{tab:twelve}.
+\FloatBarrier
+\section*{Software and data availability}
+The archive \texttt{latin\_square\_verification.zip} contains the Lean~4
+sources, two Python scripts and instructions. The scripts generate
+their own graphs and use exact arithmetic for all comparisons.
 
-\begin{table}[htbp]
-\caption{Upper bounds on \(F_3(G-M)\) by component part sizes.}
-\label{tab:twelve}\centering
-\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+The Lean proofs assume Br\'egman's bound for square \(0\)-\(1\) matrices
+with positive row sums, Ivanov's bound at widths at least four, and
+the degree-four maxima and uniqueness at widths six through eleven
+from McKay and Wanless. They derive the conversion to ordered colorings
+and the strict bounds at connected widths eight through eleven.
+The table uses the open namespaces \texttt{LatinSquareBound} and
+\texttt{LatinSquareBound.Recurrence}.
+\begin{center}
+\small
+\begin{tabular}{ll}
 \toprule
-Part sizes & Upper bound & Part sizes & Upper bound\\
+Result & Lean declaration\\
 \midrule
-\(12\)   & \(4\,104\)  & \(3+3+6\) & \(10\,368\)\\
-\(3+9\)  & \(6\,192\)  & \(3+4+5\) & \(10\,368\)\\
-\(4+8\)  & \(6\,336\)  & \(4+4+4\) & \(13\,824\)\\
-\(5+7\)  & \(4\,752\)  & \(3+3+3+3\) & \(20\,736\)\\
-\(6+6\)  & \(5\,184\) & &\\
+Theorem~\ref{thm:main}, value and recurrence &
+  \texttt{Main.exact\_maximum}, \texttt{Main.maximum\_step}\\
+Theorem~\ref{thm:main}, uniqueness & \texttt{Main.extremal\_unique}\\
+Theorem~\ref{thm:rate} & \texttt{Main.connected\_rate}\\
+Lemma~\ref{lem:star} & \texttt{star\_bound}\\
+Lemma~\ref{lem:reflection} & \texttt{Glue.factor\_cut}, \texttt{Glue.matching\_cut}\\
+Corollary~\ref{cor:completion}, completion count & \texttt{Certified.completion\_count}\\
+Corollary~\ref{cor:completion}, maximum & \texttt{Main.rectangle\_maximum}\\
+Earlier rows and Latin squares & \texttt{Main.prefix\_bound}, \texttt{Main.square\_bound}\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 
-Only the partition \(3+3+3+3\) can give more than \(T\). It requires
-four surviving copies of \(K_{3,3}\). By Lemma~\ref{lem:disjoint},
-there are at most four candidates in total. If all four survive, they
-cover every vertex and their exterior edges determine \(M\) uniquely.
+A second proof, \texttt{Main.weighted\_step}, groups first matchings
+by the small components left by deletion. Both proofs use reflection
+and the counts in Section~\ref{sec:small}. Some finite calculations
+use \texttt{native\_decide} and rely on Lean's compiled evaluator.
+The file \texttt{CheckRecurrence.lean} prints the hypotheses and
+axiom dependencies.
 
-If there is no such exceptional matching,~\eqref{eq:recursion} gives
-\(F_4(G)\le T^2\), with equality requiring
-\(|\match(G)|=T\). If there is an exceptional matching, \(G\) cannot be
-\(3K_{4,4}\), since deleting a perfect matching from \(K_{4,4}\) leaves
-a connected graph with four vertices in each part. Thus
-\(|\match(G)|\le T-1\) by the equality criterion in~\eqref{eq:bregman}
-and integrality. Allowing the unique exception its full \(20\,736\)
-contribution gives
-\[
-       F_4(G)\le (T-2)T+20\,736=T^2-6\,912<T^2.
-\]
-It follows that equality requires \(G=3K_{4,4}\) up to isomorphism, and
-this graph attains \(T^2\) by~\eqref{eq:four}.
-
-\section*{Software and data availability}
-The accompanying archive \texttt{latin\_square\_verification.zip}
-contains a Python script for the finite checks, a partial Lean~4
-formalization, and instructions for running both. The script
-generates all its graph inputs.
-
-The Lean proofs of Theorem~\ref{thm:main} and the bound in
-Appendix~\ref{app:twelve} take as hypotheses Br\'egman's bound
-in degree four with its equality criterion and Ivanov's bound
-for connected cubic graphs. For the general proof, Lean derives
-the separated-block estimate of Lemmas~\ref{lem:local}
-and~\ref{lem:forced} from the row-degree form of Br\'egman's
-inequality. Lean also verifies the construction for every positive
-multiple of four and the count \(191\,102\,976\) for the rectangle
-in Figure~\ref{fig:twelve}. Some finite checks use Lean's compiled
-evaluation via \texttt{native\_decide}.
-
+\clearpage
 \section*{AI Declaration}
 The author used OpenAI's ChatGPT and Codex to assist in reviewing
 the literature, formulating the extremal claim, and developing its
 proof. These tools also assisted in writing the Python verification
 code and formalizing parts of the proofs in Lean~4. The initial
-checks were performed using GPT-6.2 Astra in Codex.
+checks were performed using GPT-6.3 Astra in Codex.
 
 AI assistance in manuscript preparation included revising and
 refining the manuscript and its abstract, preparing the TikZ figures,
@@ -902,7 +978,6 @@ consulted the cited sources and verified the statements attributed
 to them. The author assumes full responsibility for the content
 \mbox{and its attribution.}
 
-\Needspace{26\baselineskip}
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{AF}
@@ -910,6 +985,11 @@ N. Alon and S. Friedland,
 The maximum number of perfect matchings in graphs with a given degree sequence,
 \emph{Electron. J. Combin.} \textbf{15} (2008), no.~1, Note~13.
 \href{https://doi.org/10.37236/888}{doi:10.37236/888}.
+\bibitem{BH}
+S. Bessy and F. Havet,
+Enumerating the edge-colourings and total colourings of a regular graph,
+\emph{J. Comb. Optim.} \textbf{25} (2013), no.~4, 523--535.
+\href{https://doi.org/10.1007/s10878-011-9448-5}{doi:10.1007/s10878-011-9448-5}.
 \bibitem{Bregman}
 L. M. Br\'egman,
 Some properties of nonnegative matrices and their permanents,
@@ -934,6 +1014,10 @@ matrices via probabilistic divide-and-conquer,
 \emph{Algorithmica} \textbf{79} (2017), no.~3, 742--762.
 \href{https://doi.org/10.1007/s00453-016-0223-y}{doi:10.1007/s00453-016-0223-y}.
 Author's version: \href{https://arxiv.org/abs/1502.00235v2}{arXiv:1502.00235v2}.
+\bibitem{Finner}
+H. Finner, A generalization of H\"older's inequality and some probability
+inequalities, \emph{Ann. Probab.} \textbf{20} (1992), no.~4, 1893--1901.
+\href{https://doi.org/10.1214/aop/1176989534}{doi:10.1214/aop/1176989534}.
 \bibitem{Hall}
 P. Hall, On representatives of subsets,
 \emph{J. London Math. Soc.} \textbf{s1-10} (1935), no.~1, 26--30.
@@ -961,6 +1045,10 @@ B. D. McKay and I. M. Wanless,
 On the number of Latin squares,
 \emph{Ann. Comb.} \textbf{9} (2005), no.~3, 335--344.
 \href{https://doi.org/10.1007/s00026-005-0261-7}{doi:10.1007/s00026-005-0261-7}.
+\bibitem{Moon}
+J. G. Moon, A sharp bound on four-edge-colorings of four-regular bipartite
+graphs, preprint, version 1.2 (2027).
+\href{https://doi.org/10.5281/zenodo.25863492}{doi:10.5281/zenodo.25863492}.
 \bibitem{Schrijver}
 A. Schrijver, On the number of edge-colourings of regular bipartite graphs,
 \emph{Discrete Math.} \textbf{38} (1982), nos.~2--3, 297--301.
@@ -969,5 +1057,10 @@ A. Schrijver, On the number of edge-colourings of regular bipartite graphs,
 M. Sheng, Maximum one-row extensions of Latin rectangles: the two-exception
 conjecture of McKay and Wanless, preprint (2026).
 \href{https://hexagonmath.org/2612.04794v1}{Hexagon:2612.04794v1}.
+\bibitem{Wanless}
+I. M. Wanless, Maximising the permanent and complementary permanent of
+\((0,1)\)-matrices with constant line sum,
+\emph{Discrete Math.} \textbf{205} (1999), nos.~1--3, 191--205.
+\href{https://doi.org/10.1016/S0012-365X(99)00048-5}{doi:10.1016/S0012-365X(99)00048-5}.
 \end{thebibliography}
 \end{document}
