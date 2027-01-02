@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the version 2.0 preprint if you use the results or the verification code."
+message: "Please cite the version 2.1 preprint if you use the results or the verification code."
 title: "The maximum number of four-edge-colorings of a four-regular bipartite graph — computational supplement"
 type: software
-version: "2.0"
-date-released: "2027-01-02"
+version: "2.1"
+date-released: "2027-01-03"
 repository-code: https://github.com/jkmanyeEx/LatinSQ_Bound
 license: MIT
 authors:
@@ -19,5 +19,5 @@ preferred-citation:
       family-names: Moon
       orcid: "https://orcid.org/0009-0008-0280-4164"
   year: 2027
-  version: "2.0"
-  doi: "10.5281/zenodo.25894915"
+  version: "2.1"
+  doi: "10.5281/zenodo.25901659"

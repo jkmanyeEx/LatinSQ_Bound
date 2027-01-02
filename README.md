@@ -1,12 +1,14 @@
 # The maximum number of four-edge-colorings of a four-regular bipartite graph
 
-**Version 2.0 · January 2, 2027 · Jong Geon Moon**
+**Version 2.1 · January 3, 2027 · Jong Geon Moon**
 
-[Manuscript (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification archive](https://zenodo.org/records/25894915/files/latin_square_verification.zip?download=1) · [Lean verification guide](lean/README.md) · [Citation](CITATION.cff)
+[Manuscript (PDF)](paper/latin_square_four_rows.pdf) · [LaTeX source](paper/latin_square_four_rows.tex) · [Verification archive](https://zenodo.org/records/25901659/files/latin_square_verification.zip?download=1) · [Lean verification guide](lean/README.md) · [Citation](CITATION.cff)
 
-Version 2.0 determines the exact maximum and the maximizing graph in every residue class. [Version 1.2](https://doi.org/10.5281/zenodo.25863492) gives the bound $576^{n/4}$ and characterizes equality.
+The paper determines the exact maximum and the maximizing graph in every residue class. [Version 1.2](https://doi.org/10.5281/zenodo.25863492) gives the bound $576^{n/4}$ and characterizes equality.
 
-Please cite version 2.0 using [10.5281/zenodo.25894915](https://doi.org/10.5281/zenodo.25894915). The [DOI for all versions](https://doi.org/10.5281/zenodo.25862053) resolves to the latest version.
+In version 2.1, Section 2 counts the 576 colorings of $K_{4,4}$ using perfect matchings. The correspondence with Latin rectangle completions now appears in Section 6. The mathematical results and verification code are unchanged.
+
+Please cite version 2.1 using [10.5281/zenodo.25901659](https://doi.org/10.5281/zenodo.25901659). The [DOI for all versions](https://doi.org/10.5281/zenodo.25862053) resolves to the latest version.
 
 ## Main results
 

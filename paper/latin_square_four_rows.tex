@@ -15,7 +15,7 @@
 \hypersetup{
   pdftitle={The maximum number of four-edge-colorings of a four-regular bipartite graph},
   pdfauthor={Jong Geon Moon},
-  pdfsubject={Version 2.0 on extremal ordered one-factorizations and Latin rectangles (doi:10.5281/zenodo.25894915)},
+  pdfsubject={Version 2.1 on extremal ordered one-factorizations and Latin rectangles (doi:10.5281/zenodo.25901659)},
   pdfkeywords={edge coloring, regular bipartite graph, one-factorization, Latin rectangle, permanent},
   pdflang={en-US}
 }
@@ -50,7 +50,7 @@ of a four-regular bipartite graph}
 \address{Korea Science Academy of KAIST, Busan, Republic of Korea}
 \subjclass[2020]{Primary 05C15; Secondary 05C70, 05B15, 15A15}
 \keywords{Edge coloring, regular bipartite graph, one-factorization, Latin rectangle, permanent}
-\date{First draft November 27, 2026. Version 2.0, January 2, 2027}
+\date{First draft November 27, 2026. Version 2.1, January 3, 2027}
 
 % Keep the introduction together on the title page.
 \AddToHook{cmd/@settitle/before}{\global\topskip=14pt\relax}
@@ -167,89 +167,15 @@ and eleven show. Section~\ref{sec:consequences} determines the latter
 maximum for every \(n\ge4\).
 
 \section{Ordered one-factorizations}\label{sec:graph}
-A \(k\times n\)
-Latin rectangle \(P\) on \([n]=\{1,\ldots,n\}\) has a permutation of
-\([n]\) in each row and distinct entries in each column. Its residual
-graph \(G_P\) joins column \(x\) to symbol \(y\) if that column lacks
-\(y\). Write \(C(P)\) for the number of completions with rows, columns,
-and symbols labeled. For an \((n-d)\times n\) rectangle \(P\), \(G_P\)
-is \(d\)-regular because each column lacks \(d\) symbols and each symbol
-occurs in \(n-d\) distinct columns. In a completion, color \(xy\) by
-\(i\) if the \(i\)th appended row has symbol \(y\) in column \(x\).
-Conversely, each color class of a proper \(d\)-edge-coloring is a
-perfect matching and hence specifies one appended row. This gives the
-bijection of Hong and Mikl\'os~\cite[Observation~4.1]{HM}.
-
-Write \(\match(G)\) for the set of perfect matchings. If \(M\in\match(G)\),
-\(G-M\) denotes deletion of its edges, retaining every vertex. Thus
+Write \(\match(G)\) for the set of perfect matchings of \(G\). For
+\(M\in\match(G)\), let \(G-M\) denote the graph obtained by deleting
+the edges of \(M\) and retaining all vertices. Grouping the colorings
+of a \(d\)-regular graph by their first color class gives, for \(d\ge1\),
 \begin{equation}\label{eq:recursion}
-  C(P)=F_d(G_P),\qquad
   F_d(G)=\sum_{M\in\match(G)}F_{d-1}(G-M),\qquad F_0=1.
 \end{equation}
 Colorings of the components with the same \(d\) labels combine uniquely
 to give a coloring of \(G\), so \(F_d\) is multiplicative over components.
-In Figure~\ref{fig:prefix} each of the two \(4\)-cycles admits two
-alternating colorings, so \(C(P)=2^2=4\).
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[paper diagram]
-  \foreach \cx/\nrows in {-54/2,54/4}{
-    \begin{scope}[xshift=\cx mm,x=6.8mm,y=-6.8mm]
-      \foreach \i in {1,2,3}
-        \draw[black!50,line width=.35pt] (\i-2,-\nrows/2) -- (\i-2,\nrows/2);
-      \foreach \j in {1,...,\nrows}{
-        \ifnum\j<\nrows\relax
-          \draw[black!50,line width=.35pt] (-2,\j-\nrows/2) -- (2,\j-\nrows/2);
-        \fi
-      }
-      \draw[line width=.55pt] (-2,-\nrows/2) rectangle (2,\nrows/2);
-      \ifnum\nrows=4
-        \draw[line width=.65pt] (-2,0) -- (2,0);
-      \fi
-      \foreach \row [count=\j] in {{1,2,3,4},{2,1,4,3},{3,4,1,2},{4,3,2,1}}{
-        \ifnum\j>\nrows\relax\else
-          \foreach \entry [count=\i] in \row {
-            \node at (\i-2.5,\j-.5-\nrows/2)
-              {\ifnum\j=3\relax $\mathbf{\entry}$\else $\entry$\fi};
-          }
-        \fi
-      }
-    \end{scope}
-  }
-  \foreach \cx/\a/\b/\c/\d in {-13.7/1/3/2/4,13.7/3/1/4/2}{
-    \begin{scope}[xshift=\cx mm]
-      \draw[edge line] (-6.8,6.8) -- (-6.8,-6.8) (6.8,6.8) -- (6.8,-6.8);
-      \draw[picked] (-6.8,6.8) -- (6.8,6.8) (-6.8,-6.8) -- (6.8,-6.8);
-      \node[solid vertex] at (-6.8,6.8) {};
-      \node[open vertex]  at ( 6.8,6.8) {};
-      \node[solid vertex] at ( 6.8,-6.8) {};
-      \node[open vertex]  at (-6.8,-6.8) {};
-      \node[lab] at (-6.8,10.5) {$x_{\a}$};
-      \node[lab] at ( 6.8,10.5) {$y_{\b}$};
-      \node[lab] at ( 6.8,-10.5) {$x_{\c}$};
-      \node[lab] at (-6.8,-10.5) {$y_{\d}$};
-    \end{scope}
-  }
-  \draw[row arrow] (-35.7,0) -- (-26,0);
-  \draw[row arrow] (26,0) -- (35.7,0);
-  \node[lab] at (-54,-19.2) {(a)\enspace $P$};
-  \node[lab] at (0,-19.2) {(b)\enspace $G_P\cong 2C_4$};
-  \node[lab] at (54,-19.2) {(c)\enspace A completion of $P$};
-\end{tikzpicture}
-\caption{An edge \(x_i y_j\) means that column \(i\) lacks symbol \(j\).
-The bold matching gives the third row \(3412\), leaving \(4321\) for
-the fourth.}\label{fig:prefix}
-\end{figure}
-
-Conversely, every spanning \(d\)-regular subgraph \(G\) of \(K_{n,n}\)
-occurs as some \(G_P\). Its bipartite complement is \((n-d)\)-regular.
-In a bipartite graph of positive constant degree \(r\), counting the
-edges incident with a subset \(S\) of the left part gives
-\(r|S|\le r|N(S)|\). Hall's theorem~\cite{Hall} yields a perfect
-matching. Repeated deletion factors the complement into \(n-d\) perfect
-matchings, which supply the rows of \(P\). The case \(d=n\) uses the
-empty rectangle.
 
 Schrijver~\cite{Schrijver} studied the minimum number of ordered
 factorizations. In degree four his lower bound gives
@@ -257,12 +183,16 @@ factorizations. In degree four his lower bound gives
 
 Two counts will be used repeatedly. A 2-regular bipartite graph is the
 union of even cycles, and a cycle admits two alternating colorings.
-Thus \(F_2(H)=2^{c(H)}\) for a graph with \(c(H)\) cycles. For \(K_{4,4}\),
-fix the first row of the corresponding Latin square to be \(1234\).
-The second row is a derangement. The three of cycle type \((2,2)\)
-leave two cycles, and the six of type \((4)\) leave one. Representatives
-are \(2143\) and \(2341\), respectively. Restoring the first-row choices
-gives
+Thus \(F_2(H)=2^{c(H)}\) for a graph with \(c(H)\) cycles.
+
+Label both parts of \(K_{4,4}\) by \(1,2,3,4\) and identify each
+perfect matching with a permutation. By relabeling one part we may
+take the first matching to be the identity. The second matching is
+then a derangement. Deleting both matchings leaves two \(4\)-cycles
+for each of the three derangements of type \((2,2)\) and one \(8\)-cycle
+for each of the six of type \((4)\). Representatives are \(2143\)
+and \(2341\), respectively. Accounting for the \(4!\) choices of the
+first matching gives
 \begin{equation}\label{eq:four}
                  F_4(K_{4,4})=4!\,(3\cdot4+6\cdot2)=576 .
 \end{equation}
@@ -789,7 +719,6 @@ Using the first inequality of~\eqref{eq:first} gives
 \]
 \end{proof}
 
-\newpage
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 At connected widths four through eleven the claim follows from
 Section~\ref{sec:graph}. At widths \(12\) through \(19\) other than
@@ -812,6 +741,85 @@ Table~\ref{tab:initial} and multiplicativity.
 \end{proof}
 
 \section{Completing the last four rows}\label{sec:consequences}
+A \(k\times n\) Latin rectangle \(P\) on \([n]=\{1,\ldots,n\}\) has a permutation of
+\([n]\) in each row and distinct entries in each column. Its residual
+graph \(G_P\) joins column \(x\) to symbol \(y\) if that column lacks
+\(y\). Write \(C(P)\) for the number of completions with rows, columns,
+and symbols labeled. For an \((n-d)\times n\) rectangle \(P\), \(G_P\)
+is \(d\)-regular because each column lacks \(d\) symbols and each symbol
+occurs in \(n-d\) distinct columns. In a completion, color \(xy\) by
+\(i\) if the \(i\)th appended row has symbol \(y\) in column \(x\).
+Conversely, each color class of a proper \(d\)-edge-coloring is a
+perfect matching and hence specifies one appended row. The
+bijection of Hong and Mikl\'os~\cite[Observation~4.1]{HM} therefore gives
+\begin{equation}\label{eq:completion}
+                         C(P)=F_d(G_P).
+\end{equation}
+In Figure~\ref{fig:prefix} the residual graph consists of two
+\(4\)-cycles, each with two alternating colorings, so \(C(P)=2^2=4\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+  \foreach \cx/\nrows in {-54/2,54/4}{
+    \begin{scope}[xshift=\cx mm,x=6.8mm,y=-6.8mm]
+      \foreach \i in {1,2,3}
+        \draw[black!50,line width=.35pt] (\i-2,-\nrows/2) -- (\i-2,\nrows/2);
+      \foreach \j in {1,...,\nrows}{
+        \ifnum\j<\nrows\relax
+          \draw[black!50,line width=.35pt] (-2,\j-\nrows/2) -- (2,\j-\nrows/2);
+        \fi
+      }
+      \draw[line width=.55pt] (-2,-\nrows/2) rectangle (2,\nrows/2);
+      \ifnum\nrows=4
+        \draw[line width=.65pt] (-2,0) -- (2,0);
+      \fi
+      \foreach \row [count=\j] in {{1,2,3,4},{2,1,4,3},{3,4,1,2},{4,3,2,1}}{
+        \ifnum\j>\nrows\relax\else
+          \foreach \entry [count=\i] in \row {
+            \node at (\i-2.5,\j-.5-\nrows/2)
+              {\ifnum\j=3\relax $\mathbf{\entry}$\else $\entry$\fi};
+          }
+        \fi
+      }
+    \end{scope}
+  }
+  \foreach \cx/\a/\b/\c/\d in {-13.7/1/3/2/4,13.7/3/1/4/2}{
+    \begin{scope}[xshift=\cx mm]
+      \draw[edge line] (-6.8,6.8) -- (-6.8,-6.8) (6.8,6.8) -- (6.8,-6.8);
+      \draw[picked] (-6.8,6.8) -- (6.8,6.8) (-6.8,-6.8) -- (6.8,-6.8);
+      \node[solid vertex] at (-6.8,6.8) {};
+      \node[open vertex]  at ( 6.8,6.8) {};
+      \node[solid vertex] at ( 6.8,-6.8) {};
+      \node[open vertex]  at (-6.8,-6.8) {};
+      \node[lab] at (-6.8,10.5) {$x_{\a}$};
+      \node[lab] at ( 6.8,10.5) {$y_{\b}$};
+      \node[lab] at ( 6.8,-10.5) {$x_{\c}$};
+      \node[lab] at (-6.8,-10.5) {$y_{\d}$};
+    \end{scope}
+  }
+  \draw[row arrow] (-35.7,0) -- (-26,0);
+  \draw[row arrow] (26,0) -- (35.7,0);
+  \node[lab] at (-54,-19.2) {(a)\enspace $P$};
+  \node[lab] at (0,-19.2) {(b)\enspace $G_P\cong 2C_4$};
+  \node[lab] at (54,-19.2) {(c)\enspace A completion of $P$};
+\end{tikzpicture}
+\caption{An edge \(x_i y_j\) means that column \(i\) lacks symbol \(j\).
+The bold matching gives the third row \(3412\), leaving \(4321\) for
+the fourth.}\label{fig:prefix}
+\end{figure}
+
+\begin{samepage}
+Every spanning \(d\)-regular subgraph \(G\) of \(K_{n,n}\)
+occurs as some \(G_P\). Its bipartite complement is \((n-d)\)-regular.
+In a bipartite graph of positive constant degree \(r\), counting the
+edges incident with a subset \(S\) of the left part gives
+\(r|S|\le r|N(S)|\). Hall's theorem~\cite{Hall} yields a perfect
+matching. Repeated deletion factors the complement into \(n-d\) perfect
+matchings, which supply the rows of \(P\). The case \(d=n\) uses the
+empty rectangle.\par
+\end{samepage}
+
 \begin{corollary}\label{cor:completion}
 Let \(n=4q+r\ge4\), where \(0\le r<4\). Among all
 \((n-4)\times n\) Latin rectangles on \(n\) symbols,
@@ -822,10 +830,9 @@ Equality holds precisely when
 \(G_P\cong(q-1)K_{4,4}\sqcup H_{4+r}\).
 \end{corollary}
 \begin{proof}
-By~\eqref{eq:recursion}, \(C(P)=F_4(G_P)\), and every four-regular
-bipartite graph of width \(n\) occurs as such a residual graph by
-Hall's theorem, as shown in Section~\ref{sec:graph}.
-Apply Theorem~\ref{thm:main}.
+By~\eqref{eq:completion} with \(d=4\), we have \(C(P)=F_4(G_P)\).
+Since every four-regular bipartite graph of width \(n\) occurs as
+some \(G_P\), the result follows from Theorem~\ref{thm:main}.
 \end{proof}
 
 The uniqueness assertion concerns the missing incidences.
